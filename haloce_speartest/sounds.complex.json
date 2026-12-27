@@ -1,0 +1,153 @@
+{
+ "name": "sounds.complex",
+ "tag": "lsnd",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "complex_sound_definition_block",
+ "blocks": {
+  "complex_sound_definition_block": {
+   "max_count": 1,
+   "struct": "complex_sound_definition_block_struct",
+   "max_count_string": "1"
+  },
+  "loop_sounds_block": {
+   "max_count": 16,
+   "struct": "loop_sounds_block_struct",
+   "max_count_string": "16"
+  },
+  "impulse_detail_sounds_block": {
+   "max_count": 16,
+   "struct": "impulse_detail_sounds_block_struct",
+   "max_count_string": "16"
+  }
+ },
+ "structs": {
+  "complex_sound_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 180,
+   "fields": [
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "long_integer",
+     "name": "time to start playing loop sounds:milliseconds#time (in milliseconds) after start sound is played before loop sounds are played"
+    },
+    {
+     "type": "long_integer",
+     "name": "time to stop playing loop sounds:milliseconds#time (in milliseconds) after stop sound is played before loop sounds are stopped"
+    },
+    {
+     "type": "tag_reference",
+     "name": "start sound#sound played when an effect is first instantiated",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "stop sound#sound played when an effect is stopped",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 64
+    },
+    {
+     "type": "block",
+     "name": "loop sounds",
+     "definition": "loop_sounds_block"
+    },
+    {
+     "type": "block",
+     "name": "detail sounds#impulse detail sounds",
+     "definition": "impulse_detail_sounds_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "loop_sounds_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "loop sound",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "impulse_detail_sounds_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "tag_reference",
+     "name": "detail sound#impulse detail sound",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "long_integer",
+     "name": "period lower bound:milliseconds"
+    },
+    {
+     "type": "long_integer",
+     "name": "period upper bound:milliseconds"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {},
+ "datas": {}
+}

@@ -1,0 +1,87 @@
+{
+ "name": "preferences.rasterizer",
+ "tag": "rzpf",
+ "version": 2,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "preferences rasterizer definition",
+ "blocks": {
+  "preferences rasterizer definition": {
+   "max_count": 1,
+   "struct": "preferences rasterizer definition_struct",
+   "max_count_string": "1"
+  }
+ },
+ "structs": {
+  "preferences rasterizer definition_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 548,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "rasterizer code"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 512
+    },
+    {
+     "type": "short_integer",
+     "name": "bit depth"
+    },
+    {
+     "type": "short_integer",
+     "name": "width"
+    },
+    {
+     "type": "short_integer",
+     "name": "height"
+    },
+    {
+     "type": "short_integer",
+     "name": "refresh rate"
+    },
+    {
+     "type": "long_flags",
+     "name": "rasterizer flags",
+     "definition": "rasterizer flags"
+    },
+    {
+     "type": "data",
+     "name": "rasterizer specific data",
+     "definition": "rasterizer speicific data"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "rasterizer flags": {
+   "options": [
+    "do not display selection dialog",
+    "use windowed mode",
+    "use high res 32 bit textures",
+    "use low res 32 bit textures",
+    "use high res 16 bit textures",
+    "use low res 16 bit textures"
+   ]
+  }
+ },
+ "datas": {
+  "rasterizer speicific data": {
+   "max_size": 32768
+  }
+ }
+}

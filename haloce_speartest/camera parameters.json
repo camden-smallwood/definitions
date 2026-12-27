@@ -1,0 +1,211 @@
+{
+ "name": "camera parameters",
+ "tag": "camr",
+ "version": 1,
+ "flags": 1,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "camera_parameters_block",
+ "blocks": {
+  "camera_parameters_block": {
+   "max_count": 1,
+   "struct": "camera_parameters_block_struct",
+   "max_count_string": "1"
+  },
+  "following_camera_zoom_level_block": {
+   "max_count": 8,
+   "struct": "following_camera_zoom_level_block_struct",
+   "max_count_string": "8"
+  }
+ },
+ "structs": {
+  "camera_parameters_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1024,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "low-level camera parameters",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "translational acceleration max:world units per millisecond^2#if an acceleration greater than this value is required to move the camera it will be instantaneously moved."
+    },
+    {
+     "type": "angle",
+     "name": "rotational acceleration max:degrees per millisecond^2#if an acceleration greater than this value is required to turn the camera it will be instantaneously turned."
+    },
+    {
+     "type": "angle",
+     "name": "FOV acceleration max:degrees per millisecond^2#if an acceleration greater than this value is required to adjust the field of view the adjustment will be instantaneous."
+    },
+    {
+     "type": "real",
+     "name": "distance acceleration max:world units per millisecond^2#if an acceleration greater than this value is required to move the camera it will be instantaneously moved."
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "real",
+     "name": "safe distance:world units#the camera must be kept this distance from the ground along the view vector."
+    },
+    {
+     "type": "real",
+     "name": "safe height:world units#the camera must be kept this height above the ground."
+    },
+    {
+     "type": "long_integer",
+     "name": "maximum time extension:milliseconds#camera commands shortening earlier commands will be extended by a maximum of this value."
+    },
+    {
+     "type": "real",
+     "name": "interpolation coefficient A"
+    },
+    {
+     "type": "real",
+     "name": "interpolation coefficient B"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 80
+    },
+    {
+     "type": "explanation",
+     "name": "following camera",
+     "definition": ""
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "long_integer",
+     "name": "latency:milliseconds#this determines the softness of the camera control"
+    },
+    {
+     "type": "long_integer",
+     "name": "zoom effect latency:milliseconds#latency when changing zoom levels"
+    },
+    {
+     "type": "long_integer",
+     "name": "zoom effect time:milliseconds#the zoom effect lasts this long"
+    },
+    {
+     "type": "angle",
+     "name": "zoom angle#the camera rolls by this angle when zoomed."
+    },
+    {
+     "type": "angle",
+     "name": "FOV#the field of view when not zoomed."
+    },
+    {
+     "type": "angle",
+     "name": "FOV confined#the field of view when not zoomed in a confined space."
+    },
+    {
+     "type": "long_integer",
+     "name": "unit change time#interpolation time when changing units (e.g. entering a vehicle)"
+    },
+    {
+     "type": "long_integer",
+     "name": "confinement change time#interpolation time when changing between confined and unconfined areas"
+    },
+    {
+     "type": "tag_reference",
+     "name": "default camera track#the camera track to use when a unit doesn't specify a track",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "trak"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "zoom levels",
+     "definition": "following_camera_zoom_level_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 40
+    },
+    {
+     "type": "explanation",
+     "name": "flying camera",
+     "definition": ""
+    },
+    {
+     "type": "angle",
+     "name": "FOV#the field of view"
+    },
+    {
+     "type": "long_integer",
+     "name": "latency:milliseconds#this determines the softness of the camera control"
+    },
+    {
+     "type": "explanation",
+     "name": "isometric camera",
+     "definition": ""
+    },
+    {
+     "type": "angle",
+     "name": "FOV#the field of view"
+    },
+    {
+     "type": "long_integer",
+     "name": "latency:milliseconds#this determines the softness of the camera control"
+    },
+    {
+     "type": "real",
+     "name": "height offset:world units#the height of the camera's focus point above the ground"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 748
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "following_camera_zoom_level_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "angle",
+     "name": "FOV#the field of view at this zoom level"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "latency is translational only",
+    "first zoom is instantaneous"
+   ]
+  }
+ },
+ "datas": {}
+}

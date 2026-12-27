@@ -1,0 +1,179 @@
+{
+ "name": "objects.damage resistance",
+ "tag": "damr",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "damage_resistance_block",
+ "blocks": {
+  "damage_resistance_block": {
+   "max_count": 1,
+   "struct": "damage_resistance_block_struct",
+   "max_count_string": "1"
+  },
+  "effect_modifier_block": {
+   "max_count": 32,
+   "struct": "effect_modifier_block_struct",
+   "max_count_string": "32"
+  },
+  "damage_modifier_block": {
+   "max_count": 32,
+   "struct": "damage_modifier_block_struct",
+   "max_count_string": "32"
+  }
+ },
+ "structs": {
+  "damage_resistance_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 192,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "real",
+     "name": "vital damage multiplier"
+    },
+    {
+     "type": "real",
+     "name": "nonvital damage multiplier"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 116
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 40
+    },
+    {
+     "type": "block",
+     "name": "effect modifiers",
+     "definition": "effect_modifier_block"
+    },
+    {
+     "type": "block",
+     "name": "damage modifiers",
+     "definition": "damage_modifier_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "effect_modifier_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "dammage effects",
+     "definition": "dammage effects"
+    },
+    {
+     "type": "real",
+     "name": "resistance chance"
+    },
+    {
+     "type": "real",
+     "name": "resistance fraction"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "damage_modifier_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 56,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "damage types",
+     "definition": "damage types"
+    },
+    {
+     "type": "real",
+     "name": "absorbed fraction"
+    },
+    {
+     "type": "real",
+     "name": "minimum damage absorbed"
+    },
+    {
+     "type": "real",
+     "name": "reflected chance"
+    },
+    {
+     "type": "real",
+     "name": "shield resistance fraction"
+    },
+    {
+     "type": "real",
+     "name": "body resistance fraction"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 32
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "all child objects shielded"
+   ]
+  },
+  "dammage effects": {
+   "options": [
+    "poison",
+    "paralysis",
+    "berserk",
+    "stun",
+    "blind",
+    "subdue",
+    "disarm"
+   ]
+  },
+  "damage types": {
+   "options": [
+    "explosive",
+    "kinetic",
+    "slashing",
+    "crushing",
+    "heat",
+    "cold",
+    "electricity",
+    "acid",
+    "laser",
+    "plasma",
+    "microwave",
+    "energy3",
+    "suffocation",
+    "recharge",
+    "psi"
+   ]
+  }
+ },
+ "datas": {}
+}

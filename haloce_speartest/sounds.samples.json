@@ -1,0 +1,76 @@
+{
+ "name": "sounds.samples",
+ "tag": "snpm",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "sound_sample_block",
+ "blocks": {
+  "sound_sample_block": {
+   "max_count": 1,
+   "struct": "sound_sample_block_struct",
+   "max_count_string": "1"
+  }
+ },
+ "structs": {
+  "sound_sample_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 92,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "long_integer",
+     "name": "play time*:milliseconds#continuous play time of sample"
+    },
+    {
+     "type": "short_integer",
+     "name": "compression type*#compression format of sample"
+    },
+    {
+     "type": "short_integer",
+     "name": "sound encoding*#storage format of sound"
+    },
+    {
+     "type": "short_integer",
+     "name": "sample rate*#sampling frequency of sound"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "data",
+     "name": "sound samples#actual samples",
+     "definition": "sound_samples"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {},
+ "datas": {
+  "sound_samples": {
+   "max_size": 16777216
+  }
+ }
+}

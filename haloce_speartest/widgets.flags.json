@@ -1,0 +1,377 @@
+{
+ "name": "widgets.flags",
+ "tag": "flag",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "flag_block",
+ "blocks": {
+  "flag_block": {
+   "max_count": 1,
+   "struct": "flag_block_struct",
+   "max_count_string": "1"
+  },
+  "global_map_set_block": {
+   "max_count": 8,
+   "struct": "global_map_set_block_struct",
+   "max_count_string": "8"
+  },
+  "flag_attachment_point_block": {
+   "max_count": 5,
+   "struct": "flag_attachment_point_block_struct",
+   "max_count_string": "5"
+  }
+ },
+ "structs": {
+  "flag_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 116,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "trailing edge shape",
+     "definition": "trailing edge shape"
+    },
+    {
+     "type": "short_integer",
+     "name": "trailing edge shape offset:vertices#zero places the shape exactly on the trailing edge, positive numbers push it off the edge"
+    },
+    {
+     "type": "short_enum",
+     "name": "attached edge shape",
+     "definition": "attached edge shape"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "short_integer",
+     "name": "width:vertices#flag size from attached to trailing edge"
+    },
+    {
+     "type": "short_integer",
+     "name": "height:vertices#flag size along the direction of attachment (should be odd)"
+    },
+    {
+     "type": "real",
+     "name": "cell width:world units#width of the cell between each pair of vertices"
+    },
+    {
+     "type": "real",
+     "name": "cell height:world units#height of the cell between each pair of vertices"
+    },
+    {
+     "type": "real",
+     "name": "air friction coefficient"
+    },
+    {
+     "type": "real",
+     "name": "water friction coefficient"
+    },
+    {
+     "type": "real",
+     "name": "density"
+    },
+    {
+     "type": "real",
+     "name": "wind noise#world units per tick"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 52
+    },
+    {
+     "type": "block",
+     "name": "maps",
+     "definition": "global_map_set_block"
+    },
+    {
+     "type": "block",
+     "name": "attachment points#attachment points determine where the flag is attached",
+     "definition": "flag_attachment_point_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_map_set_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 80,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type"
+    },
+    {
+     "type": "short_enum",
+     "name": "mode",
+     "definition": "mode"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "short_enum",
+     "name": "u texture animation",
+     "definition": "u texture animation"
+    },
+    {
+     "type": "short_enum",
+     "name": "v texture animation",
+     "definition": "u texture animation"
+    },
+    {
+     "type": "real",
+     "name": "texture animation scale"
+    },
+    {
+     "type": "real",
+     "name": "u scale"
+    },
+    {
+     "type": "real",
+     "name": "v scale"
+    },
+    {
+     "type": "short_enum",
+     "name": "color multitexture mode",
+     "definition": "color multitexture mode"
+    },
+    {
+     "type": "short_enum",
+     "name": "alpha multitexture mode",
+     "definition": "color multitexture mode"
+    },
+    {
+     "type": "real",
+     "name": "u offset"
+    },
+    {
+     "type": "real",
+     "name": "v offset"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "tag_reference",
+     "name": "texture^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "flag_attachment_point_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 52,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "height_to_next_attachment:vertices#flag vertices between this attachment point and the next"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "string",
+     "name": "marker name^"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": []
+  },
+  "trailing edge shape": {
+   "options": [
+    "flat",
+    "concave triangular",
+    "convex triangular",
+    "trapezoid, short top",
+    "trapezoid, short bottom"
+   ]
+  },
+  "attached edge shape": {
+   "options": [
+    "flat",
+    "concave triangular"
+   ]
+  },
+  "type": {
+   "options": [
+    "diffuse",
+    "detail",
+    "reflection",
+    "refraction",
+    "lightmap",
+    "bump"
+   ]
+  },
+  "mode": {
+   "options": [
+    "opaque",
+    "opaque (scaled by fog)",
+    "multiply",
+    "invert*",
+    "  (unknown_alpha04)*",
+    "  (unknown_alpha05)*",
+    "  (transparent)",
+    "add",
+    "  (unknown12)",
+    "  (unknown13)",
+    "  (unknown_alpha14)",
+    "  (unknown_alpha15)",
+    "  (multiply)",
+    "  (unknown21)*",
+    "double multiply",
+    "  (unknown23)*",
+    "  (unknown_alpha24)*",
+    "  (unknown_alpha25)*",
+    "  (unknown30)",
+    "  (unknown31)",
+    "crystal",
+    "  (unknown33)",
+    "  (unknown_alpha34)",
+    "  (unknown_alpha35)",
+    "  (darken by alpha)*",
+    "  (unknown_alpha41)~",
+    "  (unknown_alpha42)*",
+    "  (unknown_alpha43)~",
+    "  (unknown_alpha44)*",
+    "  (reverse alpha blend)",
+    "  (darken by alpha)*",
+    "additive alpha blend~",
+    "  (unknown_alpha52)*",
+    "  (unknown_alpha53)~",
+    "alpha blend",
+    "  (unknown_alpha55)*"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "unfogged",
+    "unfiltered",
+    "undithered",
+    "vertex color",
+    "vertex color add",
+    "vertex alpha",
+    "clamped",
+    "multitexture",
+    "alpha test",
+    "use render target"
+   ]
+  },
+  "u texture animation": {
+   "options": [
+    "off",
+    "alpha",
+    "-alpha",
+    "beta",
+    "-beta",
+    "gamma",
+    "-gamma",
+    "delta",
+    "-delta"
+   ]
+  },
+  "color multitexture mode": {
+   "options": [
+    "none",
+    "add",
+    "  O+La",
+    "  O-L",
+    "  O",
+    "  O-L-La",
+    "    zero",
+    "    La-L",
+    "multiply",
+    "  L*(1+O)",
+    "  L*O+La",
+    "  L*(O+L)",
+    "  L*(O-L)+L",
+    "  L*(O-L)+La",
+    "    L*(1-L)",
+    "    La-L^2",
+    "  O*(1-L)",
+    "  O*(1+L)+L",
+    "  O*(1+L)+La",
+    "  (O-L)*(1-L)",
+    "  O*(1-L)+L^2",
+    "  (O-L)*(1-L)+La",
+    "    L^2",
+    "    L^2+La",
+    "    Oa*O",
+    "    Oa*O+L",
+    "    Oa*O+La",
+    "    Oa*(O-L)",
+    "other alpha blend",
+    "  Oa*(O-L)+La",
+    "  L*(1-Oa)",
+    "  La-L*Oa",
+    "    O*(1-Oa)",
+    "    O*(1-Oa)+L",
+    "    O*(1-Oa)+La",
+    "    (O-L)*(1-Oa)",
+    "reverse other alpha blend",
+    "    (O-L)*(1-Oa)+La",
+    "  L*Oa",
+    "  L*(Oa-1)+La",
+    "  La*O",
+    "  La*O+L",
+    "  La*(O+1)",
+    "  La*(O-L)",
+    "reverse local alpha blend",
+    "  La*(O-L+1)",
+    "    L*(1-La)",
+    "    La*(1-L)",
+    "  O*(1-La)",
+    "  O*(1-La)+L",
+    "  La*(1-O)+L",
+    "  (O-L)*(1-La)",
+    "local alpha blend",
+    "  (O-L)+La*(1-O+L)",
+    "    L*La",
+    "    La*(1+L)-L"
+   ]
+  }
+ },
+ "datas": {}
+}

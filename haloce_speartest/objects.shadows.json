@@ -1,0 +1,78 @@
+{
+ "name": "objects.shadows",
+ "tag": "mhir",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "shadow definition",
+ "blocks": {
+  "shadow definition": {
+   "max_count": 1,
+   "struct": "shadow definition_struct",
+   "max_count_string": "1"
+  }
+ },
+ "structs": {
+  "shadow definition_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 116,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "real_fraction",
+     "name": "low alpha#the shadow's alpha value when in contact with the ground"
+    },
+    {
+     "type": "real_fraction",
+     "name": "high alpha#the shadow's alpha value when at its maximum height"
+    },
+    {
+     "type": "real",
+     "name": "low scale#the shadow's scale when in contact with the ground"
+    },
+    {
+     "type": "real",
+     "name": "high scale#the shadow's scale when at its maximum height"
+    },
+    {
+     "type": "real",
+     "name": "maximum height#the maximum height of the object casting this shadow which will still change its alpha and scale"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 52
+    },
+    {
+     "type": "tag_reference",
+     "name": "bitmap",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "flat"
+   ]
+  }
+ },
+ "datas": {}
+}

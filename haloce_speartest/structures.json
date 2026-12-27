@@ -1,0 +1,453 @@
+{
+ "name": "structures",
+ "tag": "stru",
+ "version": 3,
+ "flags": 1,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "structure_definition_block",
+ "blocks": {
+  "structure_definition_block": {
+   "max_count": 1,
+   "struct": "structure_definition_block_struct",
+   "max_count_string": "1"
+  },
+  "structure_environment_block": {
+   "max_count": 64,
+   "struct": "structure_environment_block_struct",
+   "max_count_string": "64"
+  },
+  "environment_object_block": {
+   "max_count": 8,
+   "struct": "environment_object_block_struct",
+   "max_count_string": "8"
+  },
+  "environment_light_block": {
+   "max_count": 8,
+   "struct": "environment_light_block_struct",
+   "max_count_string": "8"
+  },
+  "structure_partition_block": {
+   "max_count": 128,
+   "struct": "structure_partition_block_struct",
+   "max_count_string": "128"
+  },
+  "structure_region_block": {
+   "max_count": 32,
+   "struct": "structure_region_block_struct",
+   "max_count_string": "32"
+  },
+  "structure_mirror_block": {
+   "max_count": 2,
+   "struct": "structure_mirror_block_struct",
+   "max_count_string": "2"
+  },
+  "structure_portal_reference_block": {
+   "max_count": 8,
+   "struct": "structure_portal_reference_block_struct",
+   "max_count_string": "8"
+  },
+  "structure_portal_block": {
+   "max_count": 128,
+   "struct": "structure_portal_block_struct",
+   "max_count_string": "128"
+  }
+ },
+ "structs": {
+  "structure_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 256,
+   "fields": [
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 208
+    },
+    {
+     "type": "block",
+     "name": "environments",
+     "definition": "structure_environment_block"
+    },
+    {
+     "type": "block",
+     "name": "partition tree*",
+     "definition": "structure_partition_block"
+    },
+    {
+     "type": "block",
+     "name": "regions*",
+     "definition": "structure_region_block"
+    },
+    {
+     "type": "block",
+     "name": "portals*",
+     "definition": "structure_portal_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_environment_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 160,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "ambient light color"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "fog color"
+    },
+    {
+     "type": "real",
+     "name": "fog density"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "wind"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 52
+    },
+    {
+     "type": "block",
+     "name": "objects",
+     "definition": "environment_object_block"
+    },
+    {
+     "type": "block",
+     "name": "lights",
+     "definition": "environment_light_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "environment_object_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 120,
+   "fields": [
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 48
+    },
+    {
+     "type": "string",
+     "name": "marker name^"
+    },
+    {
+     "type": "tag_reference",
+     "name": "object",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "obje"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "environment_light_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 120,
+   "fields": [
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 48
+    },
+    {
+     "type": "string",
+     "name": "marker name^"
+    },
+    {
+     "type": "tag_reference",
+     "name": "light",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "ligh"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_partition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 52,
+   "fields": [
+    {
+     "type": "real",
+     "name": "a*"
+    },
+    {
+     "type": "real",
+     "name": "b*"
+    },
+    {
+     "type": "real",
+     "name": "c*"
+    },
+    {
+     "type": "real",
+     "name": "d*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "positive partition index*",
+     "definition": "structure_partition_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "negative partition index*",
+     "definition": "structure_partition_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "positive region index*",
+     "definition": "structure_region_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "negative region index*",
+     "definition": "structure_region_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 28
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_region_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 164,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "real",
+     "name": "scale*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "x-axis*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "y-axis*"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "z-axis*"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "origin*"
+    },
+    {
+     "type": "real",
+     "name": "x0*"
+    },
+    {
+     "type": "real",
+     "name": "y0*"
+    },
+    {
+     "type": "real",
+     "name": "z0*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "environment",
+     "definition": "structure_environment_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "mirror coefficient of refraction"
+    },
+    {
+     "type": "real",
+     "name": "mirror depth"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "block",
+     "name": "mirrors",
+     "definition": "structure_mirror_block"
+    },
+    {
+     "type": "block",
+     "name": "portal references*",
+     "definition": "structure_portal_reference_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_mirror_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 56,
+   "fields": [
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "real_plane_3d",
+     "name": "plane"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "p0"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "p1"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_portal_reference_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "portal index*",
+     "definition": "structure_portal_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_portal_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 92,
+   "fields": [
+    {
+     "type": "real",
+     "name": "a*"
+    },
+    {
+     "type": "real",
+     "name": "b*"
+    },
+    {
+     "type": "real",
+     "name": "c*"
+    },
+    {
+     "type": "real",
+     "name": "d*"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "u0v0*"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "u0v1*"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "u1v1*"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "u1v0*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "positive region index*",
+     "definition": "structure_region_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "negative region index*",
+     "definition": "structure_region_block"
+    },
+    {
+     "type": "real",
+     "name": "interpolation depth"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 20
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {},
+ "datas": {}
+}

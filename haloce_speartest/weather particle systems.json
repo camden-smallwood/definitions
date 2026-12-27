@@ -1,0 +1,524 @@
+{
+ "name": "weather particle systems",
+ "tag": "rain",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "weather_particle_system_block",
+ "blocks": {
+  "weather_particle_system_block": {
+   "max_count": 1,
+   "struct": "weather_particle_system_block_struct",
+   "max_count_string": "1"
+  },
+  "weather_particle_variance_function_block": {
+   "max_count": 32,
+   "struct": "weather_particle_variance_function_block_struct",
+   "max_count_string": "32"
+  },
+  "weather_particle_type_block": {
+   "max_count": 8,
+   "struct": "weather_particle_type_block_struct",
+   "max_count_string": "8"
+  }
+ },
+ "structs": {
+  "weather_particle_system_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "explanation",
+     "name": "VARIANCE FUNCTIONS",
+     "definition": "Use variance functions to control the random parametrization of the weather particle system. Each variance function defines the behavior of a random variable that one or more parameter in one or more parameter type will reference.\n\nFor example, configure variance function alpha to reflect the random distribution of size among snowflakes and snowstorms and connect the mass, surface area, and scale parameters of the snowflake particle type to variance function alpha."
+    },
+    {
+     "type": "block",
+     "name": "variance functions",
+     "definition": "weather_particle_variance_function_block"
+    },
+    {
+     "type": "block",
+     "name": "particle types",
+     "definition": "weather_particle_type_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "weather_particle_variance_function_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "real_fraction",
+     "name": "proportion of systemwide variance#A value of 0 will cause all variance to occur between individual particles; a value of 1 will cause all variance to be systemwide."
+    },
+    {
+     "type": "real_fraction",
+     "name": "proportion of dynamic systemwide variance#A value of 0 will cause all systemwide variance to occur when the system is initialized; a value of 1 will cause all variance to be dynamic (applicable only if proportion of systemwide variance isn't 0)."
+    },
+    {
+     "type": "real_fraction",
+     "name": "proportion of dynamic per-particle variance#A value of 0 will cause all per-particle variance to occur when the system is initialized; a value of 1 will cause all per-particle variance to be dynamic (applicable only if proportion of systemwide variance isn't 0)."
+    },
+    {
+     "type": "real",
+     "name": "period:seconds#For dynamic variance functions that are sinusoidal, sawtooth, or zigzag, the period of oscillation."
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "short_enum",
+     "name": "function type",
+     "definition": "function type"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "weather_particle_type_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 512,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "real",
+     "name": "fade-in start distance:world units#Particles begin to fade into visibility beyond this distance"
+    },
+    {
+     "type": "real",
+     "name": "fade-in end distance:world units#Particles become fully visible beyond this distance"
+    },
+    {
+     "type": "real",
+     "name": "fade-out start distance:world units#Particles begin to fade out of visibility beyond this distance"
+    },
+    {
+     "type": "real",
+     "name": "fade-out end distance:world units#Particles become fully invisible beyond this distance"
+    },
+    {
+     "type": "real",
+     "name": "fade-in start height:world units#Particles begin to fade into visibility above this height"
+    },
+    {
+     "type": "real",
+     "name": "fade-in end height:world units#Particles become fully visible above this height"
+    },
+    {
+     "type": "real",
+     "name": "fade-out start height:world units#Particles begin to fade out of visibility above this height"
+    },
+    {
+     "type": "real",
+     "name": "fade-out end height:world units#Particles become fully invisible above this height"
+    },
+    {
+     "type": "tag_reference",
+     "name": "sprite bitmap",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "short_enum",
+     "name": "render mode",
+     "definition": "render mode"
+    },
+    {
+     "type": "short_enum",
+     "name": "render direction source#Render modes that depend on an direction will use this vector.",
+     "definition": "render direction source"
+    },
+    {
+     "type": "short_enum",
+     "name": "transfer mode",
+     "definition": "transfer mode"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "long_flags",
+     "name": "render flags",
+     "definition": "render flags"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "acceleration:world units per second squared#An acceleration will cause the particle to appear to move of its own power."
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 236
+    },
+    {
+     "type": "explanation",
+     "name": "PARTICLE COUNT",
+     "definition": "This parameter controls the average number of particles in space."
+    },
+    {
+     "type": "short_block_index",
+     "name": "variance function#The variance function that controls this parameter",
+     "definition": "weather_particle_variance_function_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "lower bound:particles per cubic world unit#When the value of the variance function is low, use values closer to this bound."
+    },
+    {
+     "type": "real",
+     "name": "upper bound:particles per cubic world unit#When the value of the variance function is high, use values closer to this bound."
+    },
+    {
+     "type": "explanation",
+     "name": "DENSITY",
+     "definition": "This parameter controls particles' density, which gives them more or less buoyancy in water (which has a density of 1.0)."
+    },
+    {
+     "type": "short_block_index",
+     "name": "variance function#The variance function that controls this parameter",
+     "definition": "weather_particle_variance_function_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "lower bound#When the value of the variance function is low, use values closer to this bound."
+    },
+    {
+     "type": "real",
+     "name": "upper bound#When the value of the variance function is high, use values closer to this bound."
+    },
+    {
+     "type": "explanation",
+     "name": "SURFACE AREA",
+     "definition": "This parameter controls particles' surface area, which gives them more air friction (more sensitivity to wind)."
+    },
+    {
+     "type": "short_block_index",
+     "name": "variance function#The variance function that controls this parameter",
+     "definition": "weather_particle_variance_function_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real_fraction",
+     "name": "lower bound#When the value of the variance function is low, use values closer to this bound."
+    },
+    {
+     "type": "real_fraction",
+     "name": "upper bound#When the value of the variance function is high, use values closer to this bound."
+    },
+    {
+     "type": "explanation",
+     "name": "GRAVITY SCALE",
+     "definition": "This parameter makes the particles more or less sensitive to water."
+    },
+    {
+     "type": "short_block_index",
+     "name": "variance function#The variance function that controls this parameter",
+     "definition": "weather_particle_variance_function_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real_fraction",
+     "name": "lower bound#When the value of the variance function is low, use values closer to this bound."
+    },
+    {
+     "type": "real_fraction",
+     "name": "upper bound#When the value of the variance function is high, use values closer to this bound."
+    },
+    {
+     "type": "explanation",
+     "name": "SCALE",
+     "definition": "This parameter controls the rendered size of the particles."
+    },
+    {
+     "type": "short_block_index",
+     "name": "variance function#The variance function that controls this parameter",
+     "definition": "weather_particle_variance_function_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "lower bound:world units per pixel#When the value of the variance function is low, use values closer to this bound."
+    },
+    {
+     "type": "real",
+     "name": "upper bound:world units per pixel#When the value of the variance function is high, use values closer to this bound."
+    },
+    {
+     "type": "explanation",
+     "name": "ANIMATION RATE",
+     "definition": "This parameter controls rate at which the sprite animation plays."
+    },
+    {
+     "type": "short_block_index",
+     "name": "variance function#The variance function that controls this parameter",
+     "definition": "weather_particle_variance_function_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "lower bound:frames per second#When the value of the variance function is low, use values closer to this bound."
+    },
+    {
+     "type": "real",
+     "name": "upper bound:frames per second#When the value of the variance function is high, use values closer to this bound."
+    },
+    {
+     "type": "explanation",
+     "name": "ACCELERATION DIRECTIONAL VARIANCE",
+     "definition": "This controls the degree of variance in the direction of the particles' acceleration. A value of 1 will cause the direction to change through all possible directions; a value of 0 will cause the direction not to vary."
+    },
+    {
+     "type": "short_block_index",
+     "name": "variance function#The variance function that controls this parameter",
+     "definition": "weather_particle_variance_function_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real_fraction",
+     "name": "lower bound#When the value of the variance function is low, use values closer to this bound."
+    },
+    {
+     "type": "real_fraction",
+     "name": "upper bound#When the value of the variance function is high, use values closer to this bound."
+    },
+    {
+     "type": "explanation",
+     "name": "ACCELERATION MAGNITUDE VARIANCE",
+     "definition": "This controls the degree of variance in the magnitude of the particles' acceleration."
+    },
+    {
+     "type": "short_block_index",
+     "name": "variance function#The variance function that controls this parameter",
+     "definition": "weather_particle_variance_function_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "lower bound:world units per second squared#When the value of the variance function is low, use values closer to this bound."
+    },
+    {
+     "type": "real",
+     "name": "upper bound:world units per second squared#When the value of the variance function is high, use values closer to this bound."
+    },
+    {
+     "type": "explanation",
+     "name": "ROTATION",
+     "definition": "This parameter controls the rotation of the sprite in the drawing plane."
+    },
+    {
+     "type": "short_block_index",
+     "name": "variance function#The variance function that controls this parameter",
+     "definition": "weather_particle_variance_function_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "angle",
+     "name": "lower bound#When the value of the variance function is low, use values closer to this bound."
+    },
+    {
+     "type": "angle",
+     "name": "upper bound#When the value of the variance function is high, use values closer to this bound."
+    },
+    {
+     "type": "explanation",
+     "name": "COLOR",
+     "definition": "This color will be multiplied by the bitmap."
+    },
+    {
+     "type": "short_block_index",
+     "name": "variance function#The variance function that controls this parameter",
+     "definition": "weather_particle_variance_function_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real_argb_color",
+     "name": "lower bound#When the value of the variance function is low, use values closer to this bound."
+    },
+    {
+     "type": "real_argb_color",
+     "name": "upper bound#When the value of the variance function is high, use values closer to this bound."
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": []
+  },
+  "flags_2": {
+   "options": [
+    "scale with weather system#If true, the value will move toward the lower bound as the scale value from the weather system decreases. It's a good idea to scale particle count by throttle."
+   ]
+  },
+  "function type": {
+   "options": [
+    "random",
+    "random walk",
+    "sinusoidal",
+    "sawtooth",
+    "zigzag",
+    "upper bound"
+   ]
+  },
+  "flags_3": {
+   "options": [
+    "affected by wind#If true, higher surface area will cause the particle to tend toward the wind's velocity; if false, it will cause the particle to tend toward rest."
+   ]
+  },
+  "render mode": {
+   "options": [
+    "screen facing",
+    "parallel to direction",
+    "perpendicular to direction"
+   ]
+  },
+  "render direction source": {
+   "options": [
+    "from velocity",
+    "from acceleration"
+   ]
+  },
+  "transfer mode": {
+   "options": [
+    "opaque",
+    "opaque (scaled by fog)",
+    "multiply",
+    "invert*",
+    "  (unknown_alpha04)*",
+    "  (unknown_alpha05)*",
+    "  (transparent)",
+    "add",
+    "  (unknown12)",
+    "  (unknown13)",
+    "  (unknown_alpha14)",
+    "  (unknown_alpha15)",
+    "  (multiply)",
+    "  (unknown21)*",
+    "double multiply",
+    "  (unknown23)*",
+    "  (unknown_alpha24)*",
+    "  (unknown_alpha25)*",
+    "  (unknown30)",
+    "  (unknown31)",
+    "crystal",
+    "  (unknown33)",
+    "  (unknown_alpha34)",
+    "  (unknown_alpha35)",
+    "  (darken by alpha)*",
+    "  (unknown_alpha41)~",
+    "  (unknown_alpha42)*",
+    "  (unknown_alpha43)~",
+    "  (unknown_alpha44)*",
+    "  (reverse alpha blend)",
+    "  (darken by alpha)*",
+    "additive alpha blend~",
+    "  (unknown_alpha52)*",
+    "  (unknown_alpha53)~",
+    "alpha blend",
+    "  (unknown_alpha55)*"
+   ]
+  },
+  "render flags": {
+   "options": [
+    "unfogged",
+    "unfiltered",
+    "undithered",
+    "vertex color",
+    "vertex color add",
+    "vertex alpha",
+    "clamped",
+    "multitexture",
+    "alpha test",
+    "use render target"
+   ]
+  }
+ },
+ "datas": {}
+}

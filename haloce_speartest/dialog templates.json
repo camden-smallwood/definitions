@@ -1,0 +1,346 @@
+{
+ "name": "dialog templates",
+ "tag": "ditl",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "dialog_template_block",
+ "blocks": {
+  "dialog_template_block": {
+   "max_count": 1,
+   "struct": "dialog_template_block_struct",
+   "max_count_string": "1"
+  },
+  "dialog_item_template_block": {
+   "max_count": 128,
+   "struct": "dialog_item_template_block_struct",
+   "max_count_string": "128"
+  },
+  "dialog_item_dependency_block": {
+   "max_count": 8,
+   "struct": "dialog_item_dependency_block_struct",
+   "max_count_string": "8"
+  }
+ },
+ "structs": {
+  "dialog_template_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 256,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "tag_reference",
+     "name": "background",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "long_flags",
+     "name": "tile/bevel flags",
+     "definition": "tile/bevel flags"
+    },
+    {
+     "type": "tag_reference",
+     "name": "color table",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "colo"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "sound list",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "rectangle_2d",
+     "name": "bounds"
+    },
+    {
+     "type": "short_block_index",
+     "name": "default item",
+     "definition": "dialog_item_template_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "cancel item",
+     "definition": "dialog_item_template_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "focus item",
+     "definition": "dialog_item_template_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 100
+    },
+    {
+     "type": "block",
+     "name": "items",
+     "definition": "dialog_item_template_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "dialog_item_template_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 512,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type"
+    },
+    {
+     "type": "short_integer",
+     "name": "keyboard equivalent"
+    },
+    {
+     "type": "rectangle_2d",
+     "name": "bounds"
+    },
+    {
+     "type": "rectangle_2d",
+     "name": "rollover insets"
+    },
+    {
+     "type": "rectangle_2d",
+     "name": "bevel insets"
+    },
+    {
+     "type": "short_integer",
+     "name": "unusable color alpha"
+    },
+    {
+     "type": "short_integer",
+     "name": "unusable color red"
+    },
+    {
+     "type": "short_integer",
+     "name": "unusable color green"
+    },
+    {
+     "type": "short_integer",
+     "name": "unusable color blue"
+    },
+    {
+     "type": "short_integer",
+     "name": "usable color alpha"
+    },
+    {
+     "type": "short_integer",
+     "name": "usable color red"
+    },
+    {
+     "type": "short_integer",
+     "name": "usable color green"
+    },
+    {
+     "type": "short_integer",
+     "name": "usable color blue"
+    },
+    {
+     "type": "short_integer",
+     "name": "rollover color alpha"
+    },
+    {
+     "type": "short_integer",
+     "name": "rollover color red"
+    },
+    {
+     "type": "short_integer",
+     "name": "rollover color green"
+    },
+    {
+     "type": "short_integer",
+     "name": "rollover color blue"
+    },
+    {
+     "type": "short_integer",
+     "name": "active color alpha"
+    },
+    {
+     "type": "short_integer",
+     "name": "active color red"
+    },
+    {
+     "type": "short_integer",
+     "name": "active color green"
+    },
+    {
+     "type": "short_integer",
+     "name": "active color blue"
+    },
+    {
+     "type": "tag_reference",
+     "name": "bitmaps",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "background bitmaps",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "long_flags",
+     "name": "background flags",
+     "definition": "tile/bevel flags"
+    },
+    {
+     "type": "tag_reference",
+     "name": "font",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "font"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 240
+    },
+    {
+     "type": "data",
+     "name": "text",
+     "definition": "dialog template text"
+    },
+    {
+     "type": "data",
+     "name": "help text",
+     "definition": "dialog template text"
+    },
+    {
+     "type": "block",
+     "name": "dependencies",
+     "definition": "dialog_item_dependency_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "dialog_item_dependency_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "short_block_index",
+     "name": "item^",
+     "definition": "dialog_item_template_block"
+    },
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type_2"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "dialog is screen#If true, this dialog's presence will prevent dialogs behind it from drawing"
+   ]
+  },
+  "tile/bevel flags": {
+   "options": [
+    "tile background#the first bitmap in the group is a tiling for the background",
+    "... alpha-blended#the background tiling should be alpha-blended rather than copied (probably a bad idea)",
+    "draw corners#the next four bitmaps in the group are the top left, top right, bottom left, and bottom right corners",
+    "... alpha-blended#the corners should be alpha-blended rather than copied",
+    "bevel edges#the next four bitmaps in the group are the top, left, bottom, and right edge bevels",
+    "... alpha-blended#the edges should be alpha-blended rather than copied"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "alpha blend bitmaps#the bitmaps referenced below should be alpha-blended instead of copied (if applicable to the control type)invisible when inhibited",
+    null
+   ]
+  },
+  "type": {
+   "options": [
+    "static text",
+    "dynamic text",
+    "button",
+    "checkbox",
+    "picture",
+    "list box",
+    "value adjuster",
+    "custom"
+   ]
+  },
+  "type_2": {
+   "options": [
+    "inhibited when inactive",
+    "inhibited when active",
+    "inhibited when unusable",
+    "mutually exclusive"
+   ]
+  }
+ },
+ "datas": {
+  "dialog template text": {
+   "max_size": 512
+  }
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "name": "suit interface",
+ "tag": "suit",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "suit_interface_definition_block",
+ "blocks": {
+  "suit_interface_definition_block": {
+   "max_count": 1,
+   "struct": "suit_interface_definition_block_struct",
+   "max_count_string": "1"
+  },
+  "suit_interface_meter_layer_block": {
+   "max_count": 16,
+   "struct": "suit_interface_meter_layer_block_struct",
+   "max_count_string": "16"
+  },
+  "suit_interface_meter_block": {
+   "max_count": 3,
+   "struct": "suit_interface_meter_block_struct",
+   "max_count_string": "3"
+  }
+ },
+ "structs": {
+  "suit_interface_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 356,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "bitmaps",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 120
+    },
+    {
+     "type": "real",
+     "name": "inner radius:pixels#centered in 128x128 area"
+    },
+    {
+     "type": "real",
+     "name": "outer radius:pixels#greater than inner radius"
+    },
+    {
+     "type": "real",
+     "name": "outer radius y-offset:pixels#vertical; positive offsets outer circle up"
+    },
+    {
+     "type": "block",
+     "name": "meter layers",
+     "definition": "suit_interface_meter_layer_block"
+    },
+    {
+     "type": "block",
+     "name": "meters",
+     "definition": "suit_interface_meter_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 160
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "suit_interface_meter_layer_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "real",
+     "name": "distance from edge:pixels"
+    },
+    {
+     "type": "real",
+     "name": "color factor"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "suit_interface_meter_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "angle",
+     "name": "start angle"
+    },
+    {
+     "type": "angle",
+     "name": "end angle"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "startcolor"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "end color"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {},
+ "datas": {}
+}

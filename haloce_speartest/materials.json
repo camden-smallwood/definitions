@@ -1,0 +1,1251 @@
+{
+ "name": "materials",
+ "tag": "matg",
+ "version": 3,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "material_group_block",
+ "blocks": {
+  "material_group_block": {
+   "max_count": 1,
+   "struct": "material_group_block_struct",
+   "max_count_string": "1"
+  },
+  "material_block": {
+   "max_count": 36,
+   "struct": "material_block_struct",
+   "max_count_string": "36"
+  },
+  "impact_block": {
+   "max_count": 19,
+   "struct": "impact_block_struct",
+   "max_count_string": "19"
+  }
+ },
+ "structs": {
+  "material_group_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 428,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 400
+    },
+    {
+     "type": "block",
+     "name": "materials",
+     "definition": "material_block"
+    },
+    {
+     "type": "block",
+     "name": "impacts",
+     "definition": "impact_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "material_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1888,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "explanation",
+     "name": "constants",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "reflection friction#fraction of velocity parallel to reflection normal after reflection"
+    },
+    {
+     "type": "real",
+     "name": "reflection velocity scale#fraction of velocity (after friction, above, is applied) after reflection"
+    },
+    {
+     "type": "real",
+     "name": "penetration velocity scale#fraction of velocity remaining after penetration"
+    },
+    {
+     "type": "angle",
+     "name": "reflection velocity error cone#the angle defining the cone of maximum error after reflection from this material"
+    },
+    {
+     "type": "angle",
+     "name": "penetration velocity error cone#the angle defining the cone of maximum error after penetration of this material"
+    },
+    {
+     "type": "real",
+     "name": "minimum reflection velocity#the minimum incident velocity which can still result in a reflection (used primairly for water, where reflections cannot occur at low speeds)"
+    },
+    {
+     "type": "real",
+     "name": "minimum penetration velocity#the minimum incident velocity which can still result in a penetration (either this or the minimum reflection force, above, must be zero)"
+    },
+    {
+     "type": "angle",
+     "name": "minimum penetration angle#the incident angle below which this material cannot be penetrated"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 100
+    },
+    {
+     "type": "explanation",
+     "name": "modifiers",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "minimum effect acceleration modifier#modifies chance of a projectile breaking or detonating when striking this surface (1.0 is normal, smaller numbers make the material appear harder, larger numbers softer)"
+    },
+    {
+     "type": "real",
+     "name": "adhere after reflection modifier#modifies the chance of a projectile adhering to this material instead of bouncing off it"
+    },
+    {
+     "type": "real",
+     "name": "stick after penetration modifier#modifies the chance of a projectile sticking in this material instead of passing through it"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 84
+    },
+    {
+     "type": "explanation",
+     "name": "terrain parameters",
+     "definition": "the following fields modify the way a vehicle or biped runs, walks or drives over terrain of this material type."
+    },
+    {
+     "type": "real",
+     "name": "ground friction"
+    },
+    {
+     "type": "real",
+     "name": "ground friction normal k"
+    },
+    {
+     "type": "real",
+     "name": "ground depth"
+    },
+    {
+     "type": "real",
+     "name": "ground damp fraction"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 200
+    },
+    {
+     "type": "explanation",
+     "name": "non-metallic biped effects",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "left footstep",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "right footstep",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "jumping",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "landing soft",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "landing hard",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "sliding",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 160
+    },
+    {
+     "type": "explanation",
+     "name": "metallic biped effects",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "left footstep",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "right footstep",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "jumping",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "landing soft",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "landing hard",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "sliding",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 160
+    },
+    {
+     "type": "explanation",
+     "name": "vehicle effects",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "vehicle wheel sound",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "vehicle tread sound",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 160
+    },
+    {
+     "type": "tag_reference",
+     "name": "vehicle slipping",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 360
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "impact_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 3168,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "explanation",
+     "name": "constants",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "mass#the average mass for projectiles of this type"
+    },
+    {
+     "type": "real",
+     "name": "density#the average density (relative to air) for projectiles of this type"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "air friction modifier"
+    },
+    {
+     "type": "real",
+     "name": "water friction modifier"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 88
+    },
+    {
+     "type": "explanation",
+     "name": "modifiers",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "minimum reflection velocity modifier"
+    },
+    {
+     "type": "real",
+     "name": "minimum penetration velocity modifier"
+    },
+    {
+     "type": "real",
+     "name": "minimum penetration angle modifier"
+    },
+    {
+     "type": "real",
+     "name": "reflection velocity scale modifier"
+    },
+    {
+     "type": "real",
+     "name": "penetration velocity scale modifier"
+    },
+    {
+     "type": "real",
+     "name": "reflection error cone modifier"
+    },
+    {
+     "type": "real",
+     "name": "penetration error cone modifier"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 76
+    },
+    {
+     "type": "explanation",
+     "name": "damage",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "zero damage force"
+    },
+    {
+     "type": "real",
+     "name": "maximum damage force"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "short_enum",
+     "name": "penetration damage type",
+     "definition": "penetration damage type"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "penetration maximum damage"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "short_enum",
+     "name": "reflection damage type",
+     "definition": "penetration damage type"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "reflection maximum damage"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "explanation",
+     "name": "reflection effects",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "dirt",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "water",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "mud",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "sand",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "stone",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "grass",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "air",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "environmental unused2",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "environmental unused3",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "metal_soft",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "metal_hard",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "ceramic",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "rubber",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "glass",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "synthetic unused1",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "synthetic unused2",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "synthetic unused3",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "synthetic unused4",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "force field human",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "force field covenant",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "force field forerunner",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "energy unused1",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "energy unused2",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "energy unused3",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "energy unused4",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "skin human",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "skin human armored",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "skin covenant",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "skin alien1",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "skin alien2",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "skin alien3",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "wood",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "vegetation",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "biological unused1",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "biological unused2",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "biological unused3",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "explanation",
+     "name": "penetration effects",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "dirt",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "water",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "mud",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "sand",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "stone",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "grass",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "air",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "environmental unused2",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "environmental unused3",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "metal_soft",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "metal_hard",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "ceramic",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "rubber",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "glass",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "synthetic unused1",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "synthetic unused2",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "synthetic unused3",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "synthetic unused4",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "force field human",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "force field covenant",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "force field forerunner",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "energy unused1",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "energy unused2",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "energy unused3",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "energy unused4",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "skin human",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "skin human armored",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "skin covenant",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "skin alien1",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "skin alien2",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "skin alien3",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "wood",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "vegetation",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "biological unused1",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "biological unused2",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "biological unused3",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": []
+  },
+  "flags_2": {
+   "options": []
+  },
+  "flags_3": {
+   "options": []
+  },
+  "penetration damage type": {
+   "options": [
+    "explosive",
+    "kinetic",
+    "slashing",
+    "crushing",
+    "heat",
+    "cold",
+    "electricity",
+    "acid",
+    "laser",
+    "plasma",
+    "microwave",
+    "energy3",
+    "suffocation",
+    "recharge",
+    "psi"
+   ]
+  }
+ },
+ "datas": {}
+}

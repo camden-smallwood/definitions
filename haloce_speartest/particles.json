@@ -1,0 +1,213 @@
+{
+ "name": "particles",
+ "tag": "part",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "particle",
+ "blocks": {
+  "particle": {
+   "max_count": 1,
+   "struct": "particle_struct",
+   "max_count_string": "1"
+  }
+ },
+ "structs": {
+  "particle_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 192,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "tag_reference",
+     "name": "bitmap",
+     "definition": {
+      "flags": 1,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 80
+    },
+    {
+     "type": "short_integer",
+     "name": "frame period lower bound"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame period upper bound"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame period contact deterioration"
+    },
+    {
+     "type": "short_integer",
+     "name": "initial sequence count"
+    },
+    {
+     "type": "short_integer",
+     "name": "looping sequence count"
+    },
+    {
+     "type": "short_integer",
+     "name": "final sequence count"
+    },
+    {
+     "type": "real",
+     "name": "lifespan lower bound"
+    },
+    {
+     "type": "real",
+     "name": "lifespan upper bound"
+    },
+    {
+     "type": "real",
+     "name": "fade in time"
+    },
+    {
+     "type": "real",
+     "name": "fade out time"
+    },
+    {
+     "type": "real",
+     "name": "world units per pixel lower bound"
+    },
+    {
+     "type": "real",
+     "name": "world units per pixel upper bound"
+    },
+    {
+     "type": "short_enum",
+     "name": "render mode",
+     "definition": "render mode"
+    },
+    {
+     "type": "short_enum",
+     "name": "render orientation",
+     "definition": "render orientation"
+    },
+    {
+     "type": "long_flags",
+     "name": "render flags",
+     "definition": "render flags"
+    },
+    {
+     "type": "real",
+     "name": "gravity scale"
+    },
+    {
+     "type": "real",
+     "name": "radius"
+    },
+    {
+     "type": "real",
+     "name": "density"
+    },
+    {
+     "type": "real",
+     "name": "ground friction"
+    },
+    {
+     "type": "real",
+     "name": "water friction"
+    },
+    {
+     "type": "real",
+     "name": "air friction"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "particle can animate backwards",
+    "starts on random frame",
+    "animation slows on contact",
+    "animation stops at rest",
+    "dies at rest",
+    "dies on contact with ground",
+    "dies on contact with water",
+    "dies on contact with air"
+   ]
+  },
+  "render mode": {
+   "options": [
+    "opaque",
+    "opaque (scaled by fog)",
+    "multiply",
+    "invert*",
+    "  (unknown_alpha04)*",
+    "  (unknown_alpha05)*",
+    "  (transparent)",
+    "add",
+    "  (unknown12)",
+    "  (unknown13)",
+    "  (unknown_alpha14)",
+    "  (unknown_alpha15)",
+    "  (multiply)",
+    "  (unknown21)*",
+    "double multiply",
+    "  (unknown23)*",
+    "  (unknown_alpha24)*",
+    "  (unknown_alpha25)*",
+    "  (unknown30)",
+    "  (unknown31)",
+    "crystal",
+    "  (unknown33)",
+    "  (unknown_alpha34)",
+    "  (unknown_alpha35)",
+    "  (darken by alpha)*",
+    "  (unknown_alpha41)~",
+    "  (unknown_alpha42)*",
+    "  (unknown_alpha43)~",
+    "  (unknown_alpha44)*",
+    "  (reverse alpha blend)",
+    "  (darken by alpha)*",
+    "additive alpha blend~",
+    "  (unknown_alpha52)*",
+    "  (unknown_alpha53)~",
+    "alpha blend",
+    "  (unknown_alpha55)*"
+   ]
+  },
+  "render orientation": {
+   "options": [
+    "screen facing",
+    "parallel to direction",
+    "perpendicular to direction"
+   ]
+  },
+  "render flags": {
+   "options": [
+    "unfogged",
+    "unfiltered",
+    "undithered",
+    "vertex color",
+    "vertex color add",
+    "vertex alpha",
+    "clamped",
+    "multitexture",
+    "alpha test",
+    "use render target"
+   ]
+  }
+ },
+ "datas": {}
+}

@@ -1,0 +1,516 @@
+{
+ "name": "collision models",
+ "tag": "coll",
+ "version": 5,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "collision model",
+ "blocks": {
+  "collision model": {
+   "max_count": 1,
+   "struct": "collision model_struct",
+   "max_count_string": "1"
+  },
+  "collision region": {
+   "max_count": 16,
+   "struct": "collision region_struct",
+   "max_count_string": "16"
+  },
+  "collision permutation": {
+   "max_count": 32,
+   "struct": "collision permutation_struct",
+   "max_count_string": "32"
+  },
+  "collision node": {
+   "max_count": 32,
+   "struct": "collision node_struct",
+   "max_count_string": "32"
+  },
+  "collision material": {
+   "max_count": 32,
+   "struct": "collision material_struct",
+   "max_count_string": "32"
+  },
+  "collision geometry": {
+   "max_count": 256,
+   "struct": "collision geometry_struct",
+   "max_count_string": "256"
+  },
+  "collision polyhedron": {
+   "max_count": 256,
+   "struct": "collision polyhedron_struct",
+   "max_count_string": "256"
+  },
+  "collision surface": {
+   "max_count": 32,
+   "struct": "collision surface_struct",
+   "max_count_string": "32"
+  },
+  "collision edge": {
+   "max_count": 64,
+   "struct": "collision edge_struct",
+   "max_count_string": "64"
+  },
+  "collision vertex": {
+   "max_count": 64,
+   "struct": "collision vertex_struct",
+   "max_count_string": "64"
+  }
+ },
+ "structs": {
+  "collision model_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "center"
+    },
+    {
+     "type": "real",
+     "name": "radius"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 48
+    },
+    {
+     "type": "block",
+     "name": "regions*",
+     "definition": "collision region"
+    },
+    {
+     "type": "block",
+     "name": "nodes*",
+     "definition": "collision node"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "materials*",
+     "definition": "collision material"
+    },
+    {
+     "type": "block",
+     "name": "geometries*",
+     "definition": "collision geometry"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision region_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 80
+    },
+    {
+     "type": "block",
+     "name": "permutations*",
+     "definition": "collision permutation"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision permutation_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "short_integer",
+     "name": "geometry index*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision node_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent node index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "next sibling node index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "first child node index*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 84
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision material_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^*"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type_2"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 88
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision geometry_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 52
+    },
+    {
+     "type": "block",
+     "name": "polyhedra*",
+     "definition": "collision polyhedron"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision polyhedron_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "center*"
+    },
+    {
+     "type": "real",
+     "name": "radius*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "short_integer",
+     "name": "node index*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "block",
+     "name": "surfaces*",
+     "definition": "collision surface"
+    },
+    {
+     "type": "block",
+     "name": "edges*",
+     "definition": "collision edge"
+    },
+    {
+     "type": "block",
+     "name": "vertices*",
+     "definition": "collision vertex"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision surface_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 32,
+   "fields": [
+    {
+     "type": "real_plane_3d",
+     "name": "plane*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "short_block_index",
+     "name": "material index",
+     "definition": "collision material"
+    },
+    {
+     "type": "char_integer",
+     "name": "edge count*"
+    },
+    {
+     "type": "char_integer",
+     "name": "edge reversed flags*"
+    },
+    {
+     "type": "array",
+     "name": "edge indices*",
+     "definition": "edge indices"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "edge indices_array_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "edge index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision edge_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "start vertex index*"
+    },
+    {
+     "type": "char_integer",
+     "name": "end vertex index*"
+    },
+    {
+     "type": "char_integer",
+     "name": "left surface index*"
+    },
+    {
+     "type": "char_integer",
+     "name": "right surface index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "collision vertex_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 24,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "position*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "char_integer",
+     "name": "edge count*"
+    },
+    {
+     "type": "char_integer",
+     "name": "edge reversed flags*"
+    },
+    {
+     "type": "array",
+     "name": "edge indices*",
+     "definition": "edge indices_2"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "edge indices_2_array_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 1,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "edge index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {
+  "edge indices": {
+   "count": 8,
+   "struct": "edge indices_array_struct"
+  },
+  "edge indices_2": {
+   "count": 8,
+   "struct": "edge indices_2_array_struct"
+  }
+ },
+ "enums_flags": {
+  "type": {
+   "options": [
+    "unspecified",
+    "head",
+    "left shoulder",
+    "right shoulder",
+    "upper body",
+    "lower body"
+   ]
+  },
+  "flags": {
+   "options": [
+    "shielded",
+    "vital",
+    "nonvital",
+    "eye",
+    "berserk"
+   ]
+  },
+  "type_2": {
+   "options": [
+    "dirt",
+    "water",
+    "mud",
+    "sand",
+    "stone",
+    "grass",
+    "air",
+    "environmental unused2",
+    "environmental unused3",
+    "metal_soft",
+    "metal_hard",
+    "ceramic",
+    "rubber",
+    "glass",
+    "synthetic unused1",
+    "synthetic unused2",
+    "synthetic unused3",
+    "synthetic unused4",
+    "force field human",
+    "force field covenant",
+    "force field forerunner",
+    "energy unused1",
+    "energy unused2",
+    "energy unused3",
+    "energy unused4",
+    "skin human",
+    "skin human armored",
+    "skin covenant",
+    "skin alien1",
+    "skin alien2",
+    "skin alien3",
+    "wood",
+    "vegetation",
+    "biological unused1",
+    "biological unused2",
+    "biological unused3"
+   ]
+  }
+ },
+ "datas": {}
+}

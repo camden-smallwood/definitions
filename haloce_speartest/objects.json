@@ -1,0 +1,449 @@
+{
+ "name": "objects",
+ "tag": "obje",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "object_definition_block",
+ "blocks": {
+  "object_definition_block": {
+   "max_count": 1,
+   "struct": "object_definition_block_struct",
+   "max_count_string": "1"
+  },
+  "object_widget_block": {
+   "max_count": 4,
+   "struct": "object_widget_block_struct",
+   "max_count_string": "4"
+  },
+  "object_attachment_block": {
+   "max_count": 4,
+   "struct": "object_attachment_block_struct",
+   "max_count_string": "4"
+  },
+  "object change color": {
+   "max_count": 8,
+   "struct": "object change color_struct",
+   "max_count_string": "8"
+  }
+ },
+ "structs": {
+  "object_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 476,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "type",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "unit",
+       "scen",
+       "item",
+       "stru",
+       "plac"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "model",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "mode"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "animation graph",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "antr"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "damage resistance",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "damr"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "collision model",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "coll"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "physics",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "phys"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "shadow",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "mhir"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 40
+    },
+    {
+     "type": "real",
+     "name": "initial body vitality"
+    },
+    {
+     "type": "real",
+     "name": "initial shield vitality"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 100
+    },
+    {
+     "type": "block",
+     "name": "widgets",
+     "definition": "object_widget_block"
+    },
+    {
+     "type": "block",
+     "name": "attachments",
+     "definition": "object_attachment_block"
+    },
+    {
+     "type": "block",
+     "name": "primary change colors",
+     "definition": "object change color"
+    },
+    {
+     "type": "block",
+     "name": "secondary change colors",
+     "definition": "object change color"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "object_widget_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 56,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "reference^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "flag",
+       "ant!",
+       "glw!"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "object_attachment_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 420,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_block_index",
+     "name": "scale by",
+     "definition": "object_attachment_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "turn on and off by",
+     "definition": "object_attachment_block"
+    },
+    {
+     "type": "real_fraction",
+     "name": "activation threshold#magnitudes under this scale will force the attachment into an inactive state"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "velocity lower bound#lower bound of velocity added slowly over each second to the attachment magnitude"
+    },
+    {
+     "type": "real",
+     "name": "velocity upper bound#upper bound of velocity added slowly over each second to the attachment magnitude"
+    },
+    {
+     "type": "real",
+     "name": "constant#added to attachment magnitude"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "explanation",
+     "name": "sound",
+     "definition": ""
+    },
+    {
+     "type": "string",
+     "name": "sound marker name"
+    },
+    {
+     "type": "tag_reference",
+     "name": "sound",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "lsnd"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "minimum pitch#the pitch of this attachment's sound when the magnitude is 0.0"
+    },
+    {
+     "type": "real",
+     "name": "maximum pitch#the pitch of this attachment's sound when the magnitude is 1.0"
+    },
+    {
+     "type": "real",
+     "name": "minimum volume#the volume of this attachment's sound when the magnitude is 0.0"
+    },
+    {
+     "type": "real",
+     "name": "maximum volume#the volume of this attachment's sound when the magnitude is 1.0"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "explanation",
+     "name": "light",
+     "definition": ""
+    },
+    {
+     "type": "string",
+     "name": "light marker name"
+    },
+    {
+     "type": "tag_reference",
+     "name": "light",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "ligh"
+      ]
+     }
+    },
+    {
+     "type": "real_argb_color",
+     "name": "minimum light intensity#the intensity of this attachment's light when the magnitude is 0.0"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "maximum light intensity#the intensity of this attachment's light when the magnitude is 1.0"
+    },
+    {
+     "type": "real",
+     "name": "lens flare scale modifier lower bound#a modifier to the attachment's light's lens flare scale when the magnitude is 0.0"
+    },
+    {
+     "type": "real",
+     "name": "lens flare scale modifier upper bound#a modifier to the attachment's light's lens flare scale when the magnitude is 1.0"
+    },
+    {
+     "type": "explanation",
+     "name": "attached effect",
+     "definition": ""
+    },
+    {
+     "type": "string",
+     "name": "marker name"
+    },
+    {
+     "type": "tag_reference",
+     "name": "effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "cont",
+       "pctl"
+      ]
+     }
+    },
+    {
+     "type": "real_fraction",
+     "name": "minimum scale#the scale passed to this attached effect when the magnitude is 0.0"
+    },
+    {
+     "type": "real_fraction",
+     "name": "maximum scale#the scale passed to this attached effect when the magnitude is 1.0"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "explanation",
+     "name": "repeating effect",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "explanation",
+     "name": "misc",
+     "definition": ""
+    },
+    {
+     "type": "real_fraction",
+     "name": "minimum heat#the heat generated by this object when the magnitude is 0.0"
+    },
+    {
+     "type": "real_fraction",
+     "name": "maximum heat#the heat generated by this object when the magnitude is 1.0"
+    },
+    {
+     "type": "explanation",
+     "name": "random wobble",
+     "definition": "the wobble is a periodic function added to an attachment magnitude to make it oscillate about its actual value (to make a light pulsate or flicker, for example)"
+    },
+    {
+     "type": "short_enum",
+     "name": "wobble function#the curve used for the wobble",
+     "definition": "wobble function"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "wobble period:seconds#the length of time it takes for the magnitude of this attachment to complete a wobble"
+    },
+    {
+     "type": "real_fraction",
+     "name": "wobble offset:seconds#if an object has more than one light controlled by this attachment, a non-zero value here will make them wobble out of phase with one another"
+    },
+    {
+     "type": "real",
+     "name": "wobble magnitude:percent#the amount of random wobble in the magnitude"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "object change color_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "real",
+     "name": "weight"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color0"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color1"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "initially inactive"
+   ]
+  },
+  "wobble function": {
+   "options": [
+    "cosine",
+    "jitter"
+   ]
+  }
+ },
+ "datas": {}
+}

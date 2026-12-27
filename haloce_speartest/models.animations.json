@@ -1,0 +1,943 @@
+{
+ "name": "models.animations",
+ "tag": "antr",
+ "version": 3,
+ "flags": 1,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "animation_graph_block",
+ "blocks": {
+  "animation_graph_block": {
+   "max_count": 1,
+   "struct": "animation_graph_block_struct",
+   "max_count_string": "1"
+  },
+  "animation_graph_unit_seat_block": {
+   "max_count": 32,
+   "struct": "animation_graph_unit_seat_block_struct",
+   "max_count_string": "32"
+  },
+  "animation_graph_unit_seat_ik_marker_block": {
+   "max_count": 4,
+   "struct": "animation_graph_unit_seat_ik_marker_block_struct",
+   "max_count_string": "4"
+  },
+  "animation_graph_weapon_block": {
+   "max_count": 16,
+   "struct": "animation_graph_weapon_block_struct",
+   "max_count_string": "16"
+  },
+  "animation_graph_weapon_type_block": {
+   "max_count": 16,
+   "struct": "animation_graph_weapon_type_block_struct",
+   "max_count_string": "16"
+  },
+  "animation_graph_item_animations_block": {
+   "max_count": 1,
+   "struct": "animation_graph_item_animations_block_struct",
+   "max_count_string": "1"
+  },
+  "animation_graph_vehicle_animations_block": {
+   "max_count": 1,
+   "struct": "animation_graph_vehicle_animations_block_struct",
+   "max_count_string": "1"
+  },
+  "suspension_animation_block": {
+   "max_count": 8,
+   "struct": "suspension_animation_block_struct",
+   "max_count_string": "8"
+  },
+  "animation_block": {
+   "max_count": 256,
+   "struct": "animation_block_struct",
+   "max_count_string": "256"
+  }
+ },
+ "structs": {
+  "animation_graph_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "block",
+     "name": "unit animations",
+     "definition": "animation_graph_unit_seat_block"
+    },
+    {
+     "type": "block",
+     "name": "item animations",
+     "definition": "animation_graph_item_animations_block"
+    },
+    {
+     "type": "block",
+     "name": "vehicle animations",
+     "definition": "animation_graph_vehicle_animations_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 80
+    },
+    {
+     "type": "block",
+     "name": "animations*",
+     "definition": "animation_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_graph_unit_seat_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 188,
+   "fields": [
+    {
+     "type": "string",
+     "name": "seat label^"
+    },
+    {
+     "type": "explanation",
+     "name": "overlay state animations",
+     "definition": ""
+    },
+    {
+     "type": "short_block_index",
+     "name": "unused",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "unused",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "sliding forward",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "sliding backward",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "sliding left",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "sliding right",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "sliding downhill forward",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "sliding downhill backward",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "sliding downhill left",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "sliding downhill right",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "throw (charge up)",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "throw (execute)",
+     "definition": "animation_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "explanation",
+     "name": "user animations",
+     "definition": ""
+    },
+    {
+     "type": "short_block_index",
+     "name": "celebrate",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "taunt",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "attract attention",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "accept praise",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "give praise",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "show frustration",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "rebuke",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "strike a pose",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "bored",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "wave",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "celebrate (airborne)",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "strike a pose (airborne)",
+     "definition": "animation_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "explanation",
+     "name": "acceleration screens",
+     "definition": ""
+    },
+    {
+     "type": "short_block_index",
+     "name": "backward-forward",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "left-right",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "down-up",
+     "definition": "animation_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "explanation",
+     "name": "impact screens",
+     "definition": ""
+    },
+    {
+     "type": "short_block_index",
+     "name": "head",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "left shoulder",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "right shoulder",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "upper body",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "lower body",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "unused",
+     "definition": "animation_block"
+    },
+    {
+     "type": "explanation",
+     "name": "seat animations",
+     "definition": ""
+    },
+    {
+     "type": "short_block_index",
+     "name": "enter",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "exit",
+     "definition": "animation_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 36
+    },
+    {
+     "type": "block",
+     "name": "ik markers",
+     "definition": "animation_graph_unit_seat_ik_marker_block"
+    },
+    {
+     "type": "block",
+     "name": "weapons",
+     "definition": "animation_graph_weapon_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_graph_unit_seat_ik_marker_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "string",
+     "name": "marker name^"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_graph_weapon_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 236,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "string",
+     "name": "hand grip marker name#the marker name on the unit to which the weapon is attached"
+    },
+    {
+     "type": "string",
+     "name": "off hand marker name#the marker name of the unit's off-hand"
+    },
+    {
+     "type": "string",
+     "name": "off hand grip marker name#the marker name on the weapon the unit's off-hand is attached to using IK"
+    },
+    {
+     "type": "explanation",
+     "name": "aiming screens",
+     "definition": ""
+    },
+    {
+     "type": "short_block_index",
+     "name": "stand",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "move",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "crouch",
+     "definition": "animation_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "angle",
+     "name": "right yaw per frame"
+    },
+    {
+     "type": "angle",
+     "name": "left yaw per frame"
+    },
+    {
+     "type": "short_integer",
+     "name": "right frame count"
+    },
+    {
+     "type": "short_integer",
+     "name": "left frame count"
+    },
+    {
+     "type": "angle",
+     "name": "down pitch per frame"
+    },
+    {
+     "type": "angle",
+     "name": "up pitch per frame"
+    },
+    {
+     "type": "short_integer",
+     "name": "down pitch frame count"
+    },
+    {
+     "type": "short_integer",
+     "name": "up pitch frame count"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "explanation",
+     "name": "state animations",
+     "definition": ""
+    },
+    {
+     "type": "short_block_index",
+     "name": "active",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "move left",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "move right",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "move forward",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "move backward",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "airborne",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "charging jump",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "crouch",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "landing hard",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "turning left",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "turning right",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "inactive",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "landing soft",
+     "definition": "animation_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 6
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "block",
+     "name": "weapon types",
+     "definition": "animation_graph_weapon_type_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_graph_weapon_type_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 68,
+   "fields": [
+    {
+     "type": "string",
+     "name": "label^"
+    },
+    {
+     "type": "short_block_index",
+     "name": "ready",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "put away",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "primary reload",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "secondary reload",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "combined reload",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "primary recoil",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "secondary recoil",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "combined recoil",
+     "definition": "animation_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_graph_item_animations_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "short_block_index",
+     "name": "idle",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "heat",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "primary ammunition",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "secondary ammunition",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "combined ammunition",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "primary firing",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "secondary firing",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "combined firing",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "primary rate of fire",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "secondary rate of fire",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "combined rate of fire",
+     "definition": "animation_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 10
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_graph_vehicle_animations_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "explanation",
+     "name": "steering screen",
+     "definition": ""
+    },
+    {
+     "type": "short_block_index",
+     "name": "steering",
+     "definition": "animation_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "angle",
+     "name": "right yaw per frame"
+    },
+    {
+     "type": "angle",
+     "name": "left yaw per frame"
+    },
+    {
+     "type": "short_integer",
+     "name": "right frame count"
+    },
+    {
+     "type": "short_integer",
+     "name": "left frame count"
+    },
+    {
+     "type": "angle",
+     "name": "down pitch per frame"
+    },
+    {
+     "type": "angle",
+     "name": "up pitch per frame"
+    },
+    {
+     "type": "short_integer",
+     "name": "down pitch frame count"
+    },
+    {
+     "type": "short_integer",
+     "name": "up pitch frame count"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "explanation",
+     "name": "animations",
+     "definition": ""
+    },
+    {
+     "type": "short_block_index",
+     "name": "roll",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "throttle",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "velocity",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "brake",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "ground speed",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "occupied",
+     "definition": "animation_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "unoccupied",
+     "definition": "animation_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 6
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 52
+    },
+    {
+     "type": "block",
+     "name": "suspension animations",
+     "definition": "suspension_animation_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "suspension_animation_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "mass point index"
+    },
+    {
+     "type": "short_block_index",
+     "name": "animation^",
+     "definition": "animation_block"
+    },
+    {
+     "type": "real",
+     "name": "full extension ground_depth"
+    },
+    {
+     "type": "real",
+     "name": "full compression ground_depth"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "animation_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 180,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name*^"
+    },
+    {
+     "type": "short_enum",
+     "name": "type*",
+     "definition": "type"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "frame size*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "long_integer",
+     "name": "node list checksum*"
+    },
+    {
+     "type": "short_integer",
+     "name": "node count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "loop frame index"
+    },
+    {
+     "type": "real_fraction",
+     "name": "weight"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "short_block_index",
+     "name": "next animation",
+     "definition": "animation_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 32
+    },
+    {
+     "type": "array",
+     "name": "node flag data*",
+     "definition": "node flag data"
+    },
+    {
+     "type": "data",
+     "name": "default data*",
+     "definition": "animation default data"
+    },
+    {
+     "type": "data",
+     "name": "frame data*",
+     "definition": "animation frame data"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "node flag data_array_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": ""
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {
+  "node flag data": {
+   "count": 12,
+   "struct": "node flag data_array_struct"
+  }
+ },
+ "enums_flags": {
+  "type": {
+   "options": [
+    "base",
+    "overlay",
+    "replacement"
+   ]
+  }
+ },
+ "datas": {
+  "animation default data": {
+   "max_size": 16384
+  },
+  "animation frame data": {
+   "max_size": 262144
+  }
+ }
+}

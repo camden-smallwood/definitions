@@ -1,0 +1,371 @@
+{
+ "name": "widgets.glow",
+ "tag": "glw!",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "glow_block",
+ "blocks": {
+  "glow_block": {
+   "max_count": 1,
+   "struct": "glow_block_struct",
+   "max_count_string": "1"
+  }
+ },
+ "structs": {
+  "glow_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 364,
+   "fields": [
+    {
+     "type": "string",
+     "name": "attachment marker#the marker name that the glow should be attached to"
+    },
+    {
+     "type": "short_integer",
+     "name": "number of particles#the number of particles that comprise the glow system"
+    },
+    {
+     "type": "short_enum",
+     "name": "boundary effect#particles behavior on reaching the end of an object",
+     "definition": "boundary effect"
+    },
+    {
+     "type": "short_enum",
+     "name": "normal particle distribution#distribution of the normal particles about the object",
+     "definition": "normal particle distribution"
+    },
+    {
+     "type": "short_enum",
+     "name": "trailing particle distribution#distribution of the trailing particles about the object",
+     "definition": "trailing particle distribution"
+    },
+    {
+     "type": "long_flags",
+     "name": "glow flags",
+     "definition": "glow flags"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 28
+    },
+    {
+     "type": "short_enum",
+     "name": "render mode",
+     "definition": "render mode"
+    },
+    {
+     "type": "short_enum",
+     "name": "render orientation",
+     "definition": "render orientation"
+    },
+    {
+     "type": "long_flags",
+     "name": "render flags",
+     "definition": "render flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "attachment",
+     "definition": "attachment"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "particle rotational velocity#radians per second"
+    },
+    {
+     "type": "real",
+     "name": "particle rot vel mul low#multiplied by overall velocity; only used if controlled by attachment"
+    },
+    {
+     "type": "real",
+     "name": "particle rot vel mul high#multiplied by overall velocity; only used if controlled by attachment"
+    },
+    {
+     "type": "short_enum",
+     "name": "attachment",
+     "definition": "attachment"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "effect rotational velocity#in radians per second"
+    },
+    {
+     "type": "real",
+     "name": "effect rot vel mul low#multiplied by overall velocity; only used if controlled by attachment"
+    },
+    {
+     "type": "real",
+     "name": "effect rot vel mul high#multiplied by overall velocity; only used if controlled by attachment"
+    },
+    {
+     "type": "short_enum",
+     "name": "attachment",
+     "definition": "attachment"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "effect translational velocity#in world units per second"
+    },
+    {
+     "type": "real",
+     "name": "effect trans vel mul low#multiplied by overall velocity; only used if controlled by attachment"
+    },
+    {
+     "type": "real",
+     "name": "effect trans vel mul high#multiplied by overall velocity; only used if controlled by attachment"
+    },
+    {
+     "type": "short_enum",
+     "name": "attachment",
+     "definition": "attachment"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "min distance particle to object#in world units"
+    },
+    {
+     "type": "real",
+     "name": "max distance particle to object#in world units"
+    },
+    {
+     "type": "real",
+     "name": "distance to object mul low#multiplied by particle distance; only used if controlled by attachment"
+    },
+    {
+     "type": "real",
+     "name": "distance to object mul high#multiplied by particle distance; only used if controlled by attachment"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "short_enum",
+     "name": "attachment",
+     "definition": "attachment"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "particle size lower bound#smallest size of a particle in world units"
+    },
+    {
+     "type": "real",
+     "name": "particle size upper bound#largest size of a particle in world units"
+    },
+    {
+     "type": "real",
+     "name": "particle size mul low#multiplied by particle size; only used if controlled by attachment"
+    },
+    {
+     "type": "real",
+     "name": "particle size mul high#multiplied by particle size; only used if controlled by attachment"
+    },
+    {
+     "type": "short_enum",
+     "name": "attachment",
+     "definition": "attachment"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color_bound_0#the color of all particles will vary between color bound 0 and color bound 1"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color_bound_1#the color of all particles will vary between color bound 0 and color bound 1"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "scale color 0#used to scale the particle color; only used if controlled by attachment"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "scale color 1#used to scale the particle color; only used if controlled by attachment"
+    },
+    {
+     "type": "real",
+     "name": "color rate of change#for glow effects that dynamically control particle color; sets rate of change"
+    },
+    {
+     "type": "real",
+     "name": "fading percentage of glow#percentage of the glow that is fading at any given time"
+    },
+    {
+     "type": "real",
+     "name": "particle generation freq#frequency in Hz that trailing particles are generated:Hz"
+    },
+    {
+     "type": "real",
+     "name": "lifetime of trailing particles#seconds that a trailing particle remains in existence:s"
+    },
+    {
+     "type": "real",
+     "name": "velocity of trailing particles:wu/s"
+    },
+    {
+     "type": "real",
+     "name": "trailing particle minimum t"
+    },
+    {
+     "type": "real",
+     "name": "trailing particle maximum t"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 52
+    },
+    {
+     "type": "tag_reference",
+     "name": "texture",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "boundary effect": {
+   "options": [
+    "bounce",
+    "wrap"
+   ]
+  },
+  "normal particle distribution": {
+   "options": [
+    "normal particles distributed randomly"
+   ]
+  },
+  "trailing particle distribution": {
+   "options": [
+    "particles emit vertically",
+    "particles emit normal (up)",
+    "particles emit randomly"
+   ]
+  },
+  "glow flags": {
+   "options": [
+    "modify particle color in range",
+    "particles move backwards",
+    "partices move in both directions",
+    "trailing particles fade over time",
+    "trailing particles shrink over time",
+    "trailing particles slow over time"
+   ]
+  },
+  "render mode": {
+   "options": [
+    "opaque",
+    "opaque (scaled by fog)",
+    "multiply",
+    "invert*",
+    "  (unknown_alpha04)*",
+    "  (unknown_alpha05)*",
+    "  (transparent)",
+    "add",
+    "  (unknown12)",
+    "  (unknown13)",
+    "  (unknown_alpha14)",
+    "  (unknown_alpha15)",
+    "  (multiply)",
+    "  (unknown21)*",
+    "double multiply",
+    "  (unknown23)*",
+    "  (unknown_alpha24)*",
+    "  (unknown_alpha25)*",
+    "  (unknown30)",
+    "  (unknown31)",
+    "crystal",
+    "  (unknown33)",
+    "  (unknown_alpha34)",
+    "  (unknown_alpha35)",
+    "  (darken by alpha)*",
+    "  (unknown_alpha41)~",
+    "  (unknown_alpha42)*",
+    "  (unknown_alpha43)~",
+    "  (unknown_alpha44)*",
+    "  (reverse alpha blend)",
+    "  (darken by alpha)*",
+    "additive alpha blend~",
+    "  (unknown_alpha52)*",
+    "  (unknown_alpha53)~",
+    "alpha blend",
+    "  (unknown_alpha55)*"
+   ]
+  },
+  "render orientation": {
+   "options": [
+    "normal",
+    "parallel to velocity",
+    "perpendicular to velocity"
+   ]
+  },
+  "render flags": {
+   "options": [
+    "unfogged",
+    "unfiltered",
+    "undithered",
+    "vertex color",
+    "vertex color add",
+    "vertex alpha",
+    "clamped",
+    "multitexture",
+    "alpha test",
+    "use render target"
+   ]
+  },
+  "attachment": {
+   "options": [
+    "NONE",
+    "alpha",
+    "beta",
+    "gamma",
+    "delta"
+   ]
+  }
+ },
+ "datas": {}
+}

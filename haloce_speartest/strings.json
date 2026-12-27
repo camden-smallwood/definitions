@@ -1,0 +1,61 @@
+{
+ "name": "strings",
+ "tag": "str#",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "string list",
+ "blocks": {
+  "string list": {
+   "max_count": 1,
+   "struct": "string list_struct",
+   "max_count_string": "1"
+  },
+  "string reference": {
+   "max_count": 200,
+   "struct": "string reference_struct",
+   "max_count_string": "200"
+  }
+ },
+ "structs": {
+  "string list_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "block",
+     "name": "string references",
+     "definition": "string reference"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "string reference_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "data",
+     "name": "string",
+     "definition": "string data"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {},
+ "datas": {
+  "string data": {
+   "max_size": 4096
+  }
+ }
+}

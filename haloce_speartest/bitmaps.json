@@ -1,0 +1,301 @@
+{
+ "name": "bitmaps",
+ "tag": "bitm",
+ "version": 2,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "bitmap_group_block",
+ "blocks": {
+  "bitmap_group_block": {
+   "max_count": 1,
+   "struct": "bitmap_group_block_struct",
+   "max_count_string": "1"
+  },
+  "bitmap_group_format_block": {
+   "max_count": 5,
+   "struct": "bitmap_group_format_block_struct",
+   "max_count_string": "5"
+  },
+  "bitmap_block": {
+   "max_count": 512,
+   "struct": "bitmap_block_struct",
+   "max_count_string": "512"
+  },
+  "sequence": {
+   "max_count": 32,
+   "struct": "sequence_struct",
+   "max_count_string": "32"
+  },
+  "frame": {
+   "max_count": 64,
+   "struct": "frame_struct",
+   "max_count_string": "64"
+  }
+ },
+ "structs": {
+  "bitmap_group_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 104,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "real",
+     "name": "sharpen amount"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 76
+    },
+    {
+     "type": "block",
+     "name": "formats*",
+     "definition": "bitmap_group_format_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "bitmap_group_format_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 60,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "format^",
+     "definition": "format"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "scale*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "block",
+     "name": "bitmaps*",
+     "definition": "bitmap_block"
+    },
+    {
+     "type": "block",
+     "name": "sequences*",
+     "definition": "sequence"
+    },
+    {
+     "type": "data",
+     "name": "pixels*",
+     "definition": "format pixels"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "bitmap_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "tag",
+     "name": "signature*"
+    },
+    {
+     "type": "short_integer",
+     "name": "width*"
+    },
+    {
+     "type": "short_integer",
+     "name": "height*"
+    },
+    {
+     "type": "short_integer",
+     "name": "bytes per row*"
+    },
+    {
+     "type": "short_enum",
+     "name": "encoding*",
+     "definition": "encoding"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags*",
+     "definition": "flags_2"
+    },
+    {
+     "type": "point_2d",
+     "name": "registration point*"
+    },
+    {
+     "type": "short_integer",
+     "name": "mipmap count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "long_integer",
+     "name": "pixels offset*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sequence_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "first bitmap index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "bitmap count*"
+    },
+    {
+     "type": "block",
+     "name": "sprites*",
+     "definition": "frame"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "frame_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 16,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "bitmap index*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "rectangle_2d",
+     "name": "bounds*"
+    },
+    {
+     "type": "point_2d",
+     "name": "registration point"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "type": {
+   "options": [
+    "textures",
+    "sprites",
+    "game interface elements",
+    "dialog interface elements"
+   ]
+  },
+  "flags": {
+   "options": [
+    "don't diffusion dither",
+    "don't compress",
+    "don't scale",
+    "allow 32-bit formats",
+    "allow greyscale bitmaps",
+    "allow mipmaps",
+    "don't create hardware formats",
+    "is reflection map"
+   ]
+  },
+  "format": {
+   "options": [
+    "16-bit quarter-size",
+    "16-bit half-size",
+    "32-bit half-size",
+    "32-bit full-size",
+    "16-bit full-size"
+   ]
+  },
+  "encoding": {
+   "options": [
+    "8bit",
+    "8bit intensity",
+    "16bit 555",
+    "16bit 565",
+    "16bit 4444",
+    "16bit 8palette + 8alpha",
+    "16bit intensity",
+    "32bit 888",
+    "32bit 8888"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "power of two dimensions*",
+    "color key transparency*",
+    "hardware format*",
+    "hardware format volatile*",
+    "free on delete*",
+    null,
+    null
+   ]
+  }
+ },
+ "datas": {
+  "format pixels": {
+   "max_size": 16777216
+  }
+ }
+}

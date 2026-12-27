@@ -1,0 +1,484 @@
+{
+ "name": "weather systems",
+ "tag": "weat",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "weather_system",
+ "blocks": {
+  "weather_system": {
+   "max_count": 1,
+   "struct": "weather_system_struct",
+   "max_count_string": "1"
+  },
+  "lights": {
+   "max_count": 4,
+   "struct": "lights_struct",
+   "max_count_string": "4"
+  },
+  "superstates": {
+   "max_count": 16,
+   "struct": "superstates_struct",
+   "max_count_string": "16"
+  },
+  "states": {
+   "max_count": 32,
+   "struct": "states_struct",
+   "max_count_string": "32"
+  }
+ },
+ "structs": {
+  "weather_system_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 576,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "low detail sky model",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "mode"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "high detail sky model",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "mode"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "water alpha bitmaps",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "water environment map bitmap",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "water density bitmap",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "air particle system#The weather particle system to use in the air.",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "rain"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "media particle system#The weather particle system to use in the media.",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "rain"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 272
+    },
+    {
+     "type": "block",
+     "name": "lights",
+     "definition": "lights"
+    },
+    {
+     "type": "block",
+     "name": "superstates",
+     "definition": "superstates"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "lights_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 96,
+   "fields": [
+    {
+     "type": "string",
+     "name": "marker name^"
+    },
+    {
+     "type": "tag_reference",
+     "name": "light",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "ligh"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "superstates_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 132,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "transition mode",
+     "definition": "transition mode"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 80
+    },
+    {
+     "type": "block",
+     "name": "states",
+     "definition": "states"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "states_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 484,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "real_fraction",
+     "name": "skip fraction"
+    },
+    {
+     "type": "short_enum",
+     "name": "transition function",
+     "definition": "transition function"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "duration lower bound"
+    },
+    {
+     "type": "real",
+     "name": "duration upper bound"
+    },
+    {
+     "type": "real",
+     "name": "transition duration lower bound"
+    },
+    {
+     "type": "real",
+     "name": "transition duration upper bound"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 80
+    },
+    {
+     "type": "explanation",
+     "name": "FOG",
+     "definition": ""
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "fog density#0.0 is no fog, 1.0 is thick fog"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "fog color"
+    },
+    {
+     "type": "explanation",
+     "name": "WATER",
+     "definition": "Media refers to any liquid, like water.  The wave texture on the top of the water is drawn in the surface color and uses its alpha; deep media fades into the bottom color.  Velocity is the speed of the media's surface.  Texture scale is the number of repeats of the wave texture and animation rate controls the speed at which it animates.  Finally, the environment map which reflects in the media is positioned at some height and is given some width above the surface of the media."
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "media fog density#0.0 is none, 1.0 is thick (usually this is a larger number than the air fog density)"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "media fog color#the color "
+    },
+    {
+     "type": "real",
+     "name": "media visibility depth:world units#the depth underwater objects can still be seen from the surface"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "media surface color#the surface water texture is multiplied by this color"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "media bottom color#the color of the opaque, bottommost layer of water and all the transparent layers between this and the surface"
+    },
+    {
+     "type": "real_vector_2d",
+     "name": "media velocity:world units per second#the speed horizontal of the surface texture of the water"
+    },
+    {
+     "type": "real",
+     "name": "media texture scale:repeats per world unit#the number of times the water surface texture repeats per world unit"
+    },
+    {
+     "type": "real",
+     "name": "media surface fog density#0.0 is none, 1.0 is thick (usually this is a larger number than the air fog density)"
+    },
+    {
+     "type": "real",
+     "name": "media environment map height:world units#the height of the sky map which will be reflected on the surface of the water"
+    },
+    {
+     "type": "real",
+     "name": "media environment map width:world units#the width of the sky map which will be reflected on the surface of the water"
+    },
+    {
+     "type": "real",
+     "name": "media height:world units#the absolute height of the water in world space (usually somewhere around zero)"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "explanation",
+     "name": "SKY",
+     "definition": "The cloud layer is drawn in the cloud color, and uses its alpha.  Clouds texture scale is the number of times the cloud texture repeats across the sky.  The cloud layer moves at the cloud velocity.  The sky and clouds are drawn on a dome whose radius and height are specified below; these two values control the amount of fog applied to the sky (small values pull the dome out of the fog, big values push it in)."
+    },
+    {
+     "type": "real_argb_color",
+     "name": "cloud color#this color is multiplied by the cloud texture"
+    },
+    {
+     "type": "real_vector_2d",
+     "name": "cloud velocity:repeats per second#the speed of the clouds across the sky, in texture repeats per second"
+    },
+    {
+     "type": "real",
+     "name": "clouds texture scale:world units#the width of a single repeat of the cloud texture across the sky dome"
+    },
+    {
+     "type": "real",
+     "name": "sky radius:world units#the radius of the sky dome"
+    },
+    {
+     "type": "real",
+     "name": "sky height:world units#the height of the sky dome"
+    },
+    {
+     "type": "explanation",
+     "name": "LIGHTING",
+     "definition": "To the ambient color are added the overhead, fill and effect lights, based on the surface normal of the object being lit.  If all three lights are used (non-zero) the engine will run slower.  Alpha values are ignored, and each of the three lights is handled identically (i.e., their names are irrelevant)."
+    },
+    {
+     "type": "real_argb_color",
+     "name": "shadow color"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "ambient light color"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "overhead light color"
+    },
+    {
+     "type": "real_euler_angles_2d",
+     "name": "overhead light direction"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "fill light color"
+    },
+    {
+     "type": "real_euler_angles_2d",
+     "name": "fill light direction"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "effect light color"
+    },
+    {
+     "type": "real_euler_angles_2d",
+     "name": "effect light direction"
+    },
+    {
+     "type": "explanation",
+     "name": "WIND",
+     "definition": ""
+    },
+    {
+     "type": "real_euler_angles_2d",
+     "name": "wind direction"
+    },
+    {
+     "type": "real",
+     "name": "wind velocity lower bound:world units/second"
+    },
+    {
+     "type": "real",
+     "name": "wind velocity upper bound:world units/second"
+    },
+    {
+     "type": "real_euler_angles_2d",
+     "name": "wind variation area#The global direction of the wind will vary from \"wind direction\" through the area defined by these angles."
+    },
+    {
+     "type": "real_fraction",
+     "name": "local variation weight#The local direction of the wind will vary randomly in proportion to this weight. (If 1, wind direction is irrelevant; if 0, the wind will not vary locally)"
+    },
+    {
+     "type": "real",
+     "name": "local variation rate#Higher values will increase the rate of change in local variation."
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "explanation",
+     "name": "BACKGROUND SOUND",
+     "definition": ""
+    },
+    {
+     "type": "real_fraction",
+     "name": "background sound volume"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "explanation",
+     "name": "PARTICLE SYSTEM",
+     "definition": ""
+    },
+    {
+     "type": "real_fraction",
+     "name": "air particle system scale"
+    },
+    {
+     "type": "real_fraction",
+     "name": "media particle system scale"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "random initial state"
+   ]
+  },
+  "transition mode": {
+   "options": [
+    "loop",
+    "loop back and forth",
+    "random"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "infinite duration"
+   ]
+  },
+  "transition function": {
+   "options": [
+    "linear",
+    "cosine",
+    "random"
+   ]
+  }
+ },
+ "datas": {}
+}

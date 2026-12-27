@@ -1,0 +1,979 @@
+{
+ "name": "models",
+ "tag": "mode",
+ "version": 2,
+ "flags": 1,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "model_block",
+ "blocks": {
+  "model_block": {
+   "max_count": 1,
+   "struct": "model_block_struct",
+   "max_count_string": "1"
+  },
+  "materials_block": {
+   "max_count": 32,
+   "struct": "materials_block_struct",
+   "max_count_string": "32"
+  },
+  "global_map_set_block": {
+   "max_count": 8,
+   "struct": "global_map_set_block_struct",
+   "max_count_string": "8"
+  },
+  "nodes_block": {
+   "max_count": 128,
+   "struct": "nodes_block_struct",
+   "max_count_string": "128"
+  },
+  "regions_block": {
+   "max_count": 32,
+   "struct": "regions_block_struct",
+   "max_count_string": "32"
+  },
+  "region_permutations_block": {
+   "max_count": 32,
+   "struct": "region_permutations_block_struct",
+   "max_count_string": "32"
+  },
+  "region_permutation_markers_block": {
+   "max_count": 32,
+   "struct": "region_permutation_markers_block_struct",
+   "max_count_string": "32"
+  },
+  "geometries_block": {
+   "max_count": 256,
+   "struct": "geometries_block_struct",
+   "max_count_string": "256"
+  },
+  "geometry_parts_block": {
+   "max_count": 32,
+   "struct": "geometry_parts_block_struct",
+   "max_count_string": "32"
+  },
+  "part_triangle_strip_vertex_indices_block": {
+   "max_count": 16384,
+   "struct": "part_triangle_strip_vertex_indices_block_struct",
+   "max_count_string": "16384"
+  },
+  "part_vertex_groups_block": {
+   "max_count": 64,
+   "struct": "part_vertex_groups_block_struct",
+   "max_count_string": "64"
+  },
+  "part_triangle_strip_groups_block": {
+   "max_count": 64,
+   "struct": "part_triangle_strip_groups_block_struct",
+   "max_count_string": "64"
+  },
+  "part_normals_block": {
+   "max_count": 8192,
+   "struct": "part_normals_block_struct",
+   "max_count_string": "8192"
+  },
+  "part_points_block": {
+   "max_count": 8192,
+   "struct": "part_points_block_struct",
+   "max_count_string": "8192"
+  },
+  "part_weights_block": {
+   "max_count": 8192,
+   "struct": "part_weights_block_struct",
+   "max_count_string": "8192"
+  },
+  "part_bump_map_quaternions_block": {
+   "max_count": 8192,
+   "struct": "part_bump_map_quaternions_block_struct",
+   "max_count_string": "8192"
+  },
+  "part_texture_uvs_block": {
+   "max_count": 8192,
+   "struct": "part_texture_uvs_block_struct",
+   "max_count_string": "8192"
+  },
+  "part_lightmap_uvs_block": {
+   "max_count": 8192,
+   "struct": "part_lightmap_uvs_block_struct",
+   "max_count_string": "8192"
+  }
+ },
+ "structs": {
+  "model_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 248,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "long_integer",
+     "name": "node list checksum*"
+    },
+    {
+     "type": "real",
+     "name": "radius:world units"
+    },
+    {
+     "type": "real",
+     "name": "super-high detail cutoff:pixels"
+    },
+    {
+     "type": "real",
+     "name": "high detail cutoff:pixels"
+    },
+    {
+     "type": "real",
+     "name": "medium detail cutoff:pixels"
+    },
+    {
+     "type": "real",
+     "name": "low detail cutoff:pixels"
+    },
+    {
+     "type": "short_enum",
+     "name": "fade out mode",
+     "definition": "fade out mode"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 128
+    },
+    {
+     "type": "tag_reference",
+     "name": "lightmaps*",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "materials*",
+     "definition": "materials_block"
+    },
+    {
+     "type": "block",
+     "name": "nodes*",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "block",
+     "name": "regions*",
+     "definition": "regions_block"
+    },
+    {
+     "type": "block",
+     "name": "geometries*",
+     "definition": "geometries_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "materials_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 136,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^*"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "real",
+     "name": "alpha"
+    },
+    {
+     "type": "real",
+     "name": "shininess"
+    },
+    {
+     "type": "real",
+     "name": "shininess strength"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "specular color"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "short_enum",
+     "name": "animated self-illumination mode",
+     "definition": "animated self-illumination mode"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "self-illumination color"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "animated self-illumination color#this is the self-illumination color which is used during animation if the attachment magnitude is zero"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "block",
+     "name": "maps",
+     "definition": "global_map_set_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "global_map_set_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 80,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type"
+    },
+    {
+     "type": "short_enum",
+     "name": "mode",
+     "definition": "mode"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "short_enum",
+     "name": "u texture animation",
+     "definition": "u texture animation"
+    },
+    {
+     "type": "short_enum",
+     "name": "v texture animation",
+     "definition": "u texture animation"
+    },
+    {
+     "type": "real",
+     "name": "texture animation scale"
+    },
+    {
+     "type": "real",
+     "name": "u scale"
+    },
+    {
+     "type": "real",
+     "name": "v scale"
+    },
+    {
+     "type": "short_enum",
+     "name": "color multitexture mode",
+     "definition": "color multitexture mode"
+    },
+    {
+     "type": "short_enum",
+     "name": "alpha multitexture mode",
+     "definition": "color multitexture mode"
+    },
+    {
+     "type": "real",
+     "name": "u offset"
+    },
+    {
+     "type": "real",
+     "name": "v offset"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "tag_reference",
+     "name": "texture^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "nodes_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 156,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^*"
+    },
+    {
+     "type": "short_integer",
+     "name": "next sibling node index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "first child node index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "parent node index*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real_point_3d",
+     "name": "default translation*"
+    },
+    {
+     "type": "real_quaternion",
+     "name": "default rotation*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 36
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 52
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "regions_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 76,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name*^"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 32
+    },
+    {
+     "type": "block",
+     "name": "permutations",
+     "definition": "region_permutations_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "region_permutations_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 88,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 32
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "short_block_index",
+     "name": "super low",
+     "definition": "geometries_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "low",
+     "definition": "geometries_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "medium",
+     "definition": "geometries_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "high",
+     "definition": "geometries_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "super high",
+     "definition": "geometries_block"
+    },
+    {
+     "type": "block",
+     "name": "markers",
+     "definition": "region_permutation_markers_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "region_permutation_markers_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 80,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "short_block_index",
+     "name": "node index",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real_quaternion",
+     "name": "rotation"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "translation"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "geometries_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags*",
+     "definition": "flags_4"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 32
+    },
+    {
+     "type": "block",
+     "name": "parts*",
+     "definition": "geometry_parts_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "geometry_parts_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 172,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags*",
+     "definition": "flags_5"
+    },
+    {
+     "type": "short_block_index",
+     "name": "material",
+     "definition": "materials_block"
+    },
+    {
+     "type": "short_integer",
+     "name": "lightmap bitmap index*"
+    },
+    {
+     "type": "short_integer",
+     "name": "vertex count*"
+    },
+    {
+     "type": "short_integer",
+     "name": "blended vertex count*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "short_integer",
+     "name": "triangle strip count*"
+    },
+    {
+     "type": "block",
+     "name": "triangle strip vertex indices*",
+     "definition": "part_triangle_strip_vertex_indices_block"
+    },
+    {
+     "type": "block",
+     "name": "vertex groups*",
+     "definition": "part_vertex_groups_block"
+    },
+    {
+     "type": "block",
+     "name": "triangle strip groups*",
+     "definition": "part_triangle_strip_groups_block"
+    },
+    {
+     "type": "block",
+     "name": "normals*",
+     "definition": "part_normals_block"
+    },
+    {
+     "type": "block",
+     "name": "points*",
+     "definition": "part_points_block"
+    },
+    {
+     "type": "block",
+     "name": "weights*",
+     "definition": "part_weights_block"
+    },
+    {
+     "type": "block",
+     "name": "bump map quaternions*",
+     "definition": "part_bump_map_quaternions_block"
+    },
+    {
+     "type": "block",
+     "name": "texture uvs*",
+     "definition": "part_texture_uvs_block"
+    },
+    {
+     "type": "block",
+     "name": "lightmap uvs*",
+     "definition": "part_lightmap_uvs_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "part_triangle_strip_vertex_indices_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 2,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "index*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "part_vertex_groups_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "vertex count*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "node index",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "secondary node index",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "part_triangle_strip_groups_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "triangle count*"
+    },
+    {
+     "type": "short_block_index",
+     "name": "node index",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "short_block_index",
+     "name": "secondary node index",
+     "definition": "nodes_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "part_normals_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "real_vector_3d",
+     "name": "vector"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "part_points_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "real_point_3d",
+     "name": "point"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "part_weights_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "weight"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "part_bump_map_quaternions_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "i"
+    },
+    {
+     "type": "char_integer",
+     "name": "j"
+    },
+    {
+     "type": "char_integer",
+     "name": "k"
+    },
+    {
+     "type": "char_integer",
+     "name": "w"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "part_texture_uvs_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "real",
+     "name": "u"
+    },
+    {
+     "type": "real",
+     "name": "v"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "part_lightmap_uvs_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "real",
+     "name": "s"
+    },
+    {
+     "type": "real",
+     "name": "t"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "can have more than two nodes per triangle",
+    "rigorous visibility testing"
+   ]
+  },
+  "fade out mode": {
+   "options": [
+    "never",
+    "after low detail",
+    "after medium detail",
+    "after high detail",
+    "after super high detail"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "primary change color",
+    "secondary change color",
+    "structure support surface",
+    "edge density",
+    "reverse edge density",
+    "structure mirror",
+    "double sided",
+    "not lighted"
+   ]
+  },
+  "animated self-illumination mode": {
+   "options": [
+    "off",
+    "alpha",
+    "1-alpha",
+    "beta",
+    "1-beta",
+    "gamma",
+    "1-gamma",
+    "delta",
+    "1-delta"
+   ]
+  },
+  "type": {
+   "options": [
+    "diffuse",
+    "detail",
+    "reflection",
+    "refraction",
+    "lightmap",
+    "bump"
+   ]
+  },
+  "mode": {
+   "options": [
+    "opaque",
+    "opaque (scaled by fog)",
+    "multiply",
+    "invert*",
+    "  (unknown_alpha04)*",
+    "  (unknown_alpha05)*",
+    "  (transparent)",
+    "add",
+    "  (unknown12)",
+    "  (unknown13)",
+    "  (unknown_alpha14)",
+    "  (unknown_alpha15)",
+    "  (multiply)",
+    "  (unknown21)*",
+    "double multiply",
+    "  (unknown23)*",
+    "  (unknown_alpha24)*",
+    "  (unknown_alpha25)*",
+    "  (unknown30)",
+    "  (unknown31)",
+    "crystal",
+    "  (unknown33)",
+    "  (unknown_alpha34)",
+    "  (unknown_alpha35)",
+    "  (darken by alpha)*",
+    "  (unknown_alpha41)~",
+    "  (unknown_alpha42)*",
+    "  (unknown_alpha43)~",
+    "  (unknown_alpha44)*",
+    "  (reverse alpha blend)",
+    "  (darken by alpha)*",
+    "additive alpha blend~",
+    "  (unknown_alpha52)*",
+    "  (unknown_alpha53)~",
+    "alpha blend",
+    "  (unknown_alpha55)*"
+   ]
+  },
+  "flags_3": {
+   "options": [
+    "unfogged",
+    "unfiltered",
+    "undithered",
+    "vertex color",
+    "vertex color add",
+    "vertex alpha",
+    "clamped",
+    "multitexture",
+    "alpha test",
+    "use render target"
+   ]
+  },
+  "u texture animation": {
+   "options": [
+    "off",
+    "alpha",
+    "-alpha",
+    "beta",
+    "-beta",
+    "gamma",
+    "-gamma",
+    "delta",
+    "-delta"
+   ]
+  },
+  "color multitexture mode": {
+   "options": [
+    "none",
+    "add",
+    "  O+La",
+    "  O-L",
+    "  O",
+    "  O-L-La",
+    "    zero",
+    "    La-L",
+    "multiply",
+    "  L*(1+O)",
+    "  L*O+La",
+    "  L*(O+L)",
+    "  L*(O-L)+L",
+    "  L*(O-L)+La",
+    "    L*(1-L)",
+    "    La-L^2",
+    "  O*(1-L)",
+    "  O*(1+L)+L",
+    "  O*(1+L)+La",
+    "  (O-L)*(1-L)",
+    "  O*(1-L)+L^2",
+    "  (O-L)*(1-L)+La",
+    "    L^2",
+    "    L^2+La",
+    "    Oa*O",
+    "    Oa*O+L",
+    "    Oa*O+La",
+    "    Oa*(O-L)",
+    "other alpha blend",
+    "  Oa*(O-L)+La",
+    "  L*(1-Oa)",
+    "  La-L*Oa",
+    "    O*(1-Oa)",
+    "    O*(1-Oa)+L",
+    "    O*(1-Oa)+La",
+    "    (O-L)*(1-Oa)",
+    "reverse other alpha blend",
+    "    (O-L)*(1-Oa)+La",
+    "  L*Oa",
+    "  L*(Oa-1)+La",
+    "  La*O",
+    "  La*O+L",
+    "  La*(O+1)",
+    "  La*(O-L)",
+    "reverse local alpha blend",
+    "  La*(O-L+1)",
+    "    L*(1-La)",
+    "    La*(1-L)",
+    "  O*(1-La)",
+    "  O*(1-La)+L",
+    "  La*(1-O)+L",
+    "  (O-L)*(1-La)",
+    "local alpha blend",
+    "  (O-L)+La*(1-O+L)",
+    "    L*La",
+    "    La*(1+L)-L"
+   ]
+  },
+  "flags_4": {
+   "options": []
+  },
+  "flags_5": {
+   "options": []
+  }
+ },
+ "datas": {}
+}

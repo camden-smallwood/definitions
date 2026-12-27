@@ -1,0 +1,335 @@
+{
+ "name": "scripts",
+ "tag": "moov",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "script_definition_block",
+ "blocks": {
+  "script_definition_block": {
+   "max_count": 1,
+   "struct": "script_definition_block_struct",
+   "max_count_string": "1"
+  },
+  "script_unit_block": {
+   "max_count": 16,
+   "struct": "script_unit_block_struct",
+   "max_count_string": "16"
+  },
+  "script_keyframe_block": {
+   "max_count": 1024,
+   "struct": "script_keyframe_block_struct",
+   "max_count_string": "1024"
+  },
+  "script_sprite_block": {
+   "max_count": 16,
+   "struct": "script_sprite_block_struct",
+   "max_count_string": "16"
+  },
+  "script_sprite_state_block": {
+   "max_count": 16,
+   "struct": "script_sprite_state_block_struct",
+   "max_count_string": "16"
+  }
+ },
+ "structs": {
+  "script_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 156,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "script mode",
+     "definition": "script mode"
+    },
+    {
+     "type": "short_block_index",
+     "name": "recording to unit#if recording, record into this slot",
+     "definition": "script_unit_block"
+    },
+    {
+     "type": "block",
+     "name": "units",
+     "definition": "script_unit_block"
+    },
+    {
+     "type": "block",
+     "name": "camera keyframes",
+     "definition": "script_keyframe_block"
+    },
+    {
+     "type": "block",
+     "name": "sprites",
+     "definition": "script_sprite_block"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "short_integer",
+     "name": "exit to unit#at end of playback give player control of the unit with this marker index"
+    },
+    {
+     "type": "short_integer",
+     "name": "exit unit time#if the exit unit ends early flag is set, control of the exit until specified above will be returned at the time specified here."
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 108
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "script_unit_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 88,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "marker index#This recording controls the unit placed by this marking index"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 64
+    },
+    {
+     "type": "data",
+     "name": "unit recording data",
+     "definition": "script unit data"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "script_keyframe_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 124,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "long_integer",
+     "name": "time^"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "position"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "velocity"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "forward"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "up"
+    },
+    {
+     "type": "real",
+     "name": "field of view"
+    },
+    {
+     "type": "real",
+     "name": "focus distance"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 60
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "script_sprite_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 88,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "bitmap^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "short_integer",
+     "name": "start time#this sprites states run at this script time"
+    },
+    {
+     "type": "short_integer",
+     "name": "sequence index"
+    },
+    {
+     "type": "short_integer",
+     "name": "sprite index"
+    },
+    {
+     "type": "short_enum",
+     "name": "transfer mode",
+     "definition": "transfer mode"
+    },
+    {
+     "type": "long_flags",
+     "name": "render flags",
+     "definition": "render flags"
+    },
+    {
+     "type": "block",
+     "name": "states",
+     "definition": "script_sprite_state_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "script_sprite_state_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "duration#time to stay in this state"
+    },
+    {
+     "type": "short_integer",
+     "name": "transition time#time to spend in transition to the next state"
+    },
+    {
+     "type": "point_2d",
+     "name": "screen position#pixels from top left of screen to the sprite's registration point"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color"
+    },
+    {
+     "type": "real",
+     "name": "scale#scale as a fraction of normal size"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "script mode": {
+   "options": [
+    "none",
+    "playback",
+    "record unit",
+    "record camera"
+   ]
+  },
+  "flags": {
+   "options": [
+    "cut to keyframe"
+   ]
+  },
+  "transfer mode": {
+   "options": [
+    "opaque",
+    "opaque (scaled by fog)",
+    "multiply",
+    "invert*",
+    "  (unknown_alpha04)*",
+    "  (unknown_alpha05)*",
+    "  (transparent)",
+    "add",
+    "  (unknown12)",
+    "  (unknown13)",
+    "  (unknown_alpha14)",
+    "  (unknown_alpha15)",
+    "  (multiply)",
+    "  (unknown21)*",
+    "double multiply",
+    "  (unknown23)*",
+    "  (unknown_alpha24)*",
+    "  (unknown_alpha25)*",
+    "  (unknown30)",
+    "  (unknown31)",
+    "crystal",
+    "  (unknown33)",
+    "  (unknown_alpha34)",
+    "  (unknown_alpha35)",
+    "  (darken by alpha)*",
+    "  (unknown_alpha41)~",
+    "  (unknown_alpha42)*",
+    "  (unknown_alpha43)~",
+    "  (unknown_alpha44)*",
+    "  (reverse alpha blend)",
+    "  (darken by alpha)*",
+    "additive alpha blend~",
+    "  (unknown_alpha52)*",
+    "  (unknown_alpha53)~",
+    "alpha blend",
+    "  (unknown_alpha55)*"
+   ]
+  },
+  "render flags": {
+   "options": [
+    "unfogged",
+    "unfiltered",
+    "undithered",
+    "vertex color",
+    "vertex color add",
+    "vertex alpha",
+    "clamped",
+    "multitexture",
+    "alpha test",
+    "use render target"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "display time and speed#toggles display of script time and game speed during recording and playback",
+    "loop indefinitely#if true the script will loop until the game is quit",
+    "exit unit ends early#if true control of the exit unit and camera will be returned at the time in the script execution specified below",
+    "freeze last frame#if true the last frame of the script will be held until the game is quit",
+    "use old-style interpolation"
+   ]
+  }
+ },
+ "datas": {
+  "script unit data": {
+   "max_size": 64800
+  }
+ }
+}

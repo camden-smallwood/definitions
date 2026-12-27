@@ -1,0 +1,369 @@
+{
+ "name": "units",
+ "tag": "unit",
+ "version": 1,
+ "flags": 1,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "unit definition",
+ "blocks": {
+  "unit definition": {
+   "max_count": 1,
+   "struct": "unit definition_struct",
+   "max_count_string": "1"
+  },
+  "unit_camera_track_block": {
+   "max_count": 2,
+   "struct": "unit_camera_track_block_struct",
+   "max_count_string": "2"
+  },
+  "powered_seat_block": {
+   "max_count": 2,
+   "struct": "powered_seat_block_struct",
+   "max_count_string": "2"
+  },
+  "unit_equipment_block": {
+   "max_count": 20,
+   "struct": "unit_equipment_block_struct",
+   "max_count_string": "20"
+  },
+  "unit_seat_block": {
+   "max_count": 16,
+   "struct": "unit_seat_block_struct",
+   "max_count_string": "16"
+  },
+  "unit_seat_ik_marker_block": {
+   "max_count": 4,
+   "struct": "unit_seat_ik_marker_block_struct",
+   "max_count_string": "4"
+  }
+ },
+ "structs": {
+  "unit definition_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 256,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "reference",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bipd",
+       "vehi"
+      ]
+     }
+    },
+    {
+     "type": "string",
+     "name": "submerged marker name#The position of this marker relative to the water determines whether the camera is above or below water."
+    },
+    {
+     "type": "real",
+     "name": "crouch height#The difference in the camera's height when the character crouches."
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "block",
+     "name": "camera tracks",
+     "definition": "unit_camera_track_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 48
+    },
+    {
+     "type": "short_enum",
+     "name": "unit class",
+     "definition": "unit class"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "short_integer",
+     "name": "equipment count"
+    },
+    {
+     "type": "short_integer",
+     "name": "ammunition count"
+    },
+    {
+     "type": "short_integer",
+     "name": "backpack count"
+    },
+    {
+     "type": "short_integer",
+     "name": "pistol weapon count"
+    },
+    {
+     "type": "short_integer",
+     "name": "rifle weapon count"
+    },
+    {
+     "type": "short_integer",
+     "name": "secondary weapon count"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "acceleration scale"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 36
+    },
+    {
+     "type": "block",
+     "name": "powered seats",
+     "definition": "powered_seat_block"
+    },
+    {
+     "type": "block",
+     "name": "equipment",
+     "definition": "unit_equipment_block"
+    },
+    {
+     "type": "block",
+     "name": "seats",
+     "definition": "unit_seat_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "unit_camera_track_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "track",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "trak"
+      ]
+     }
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "anchor offset"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "powered_seat_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 68,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "driver power export",
+     "definition": "driver power export"
+    },
+    {
+     "type": "real",
+     "name": "driver powerup time:seconds"
+    },
+    {
+     "type": "real",
+     "name": "driver powerdown time:seconds"
+    },
+    {
+     "type": "long_flags",
+     "name": "driver attachments active",
+     "definition": "driver power export"
+    },
+    {
+     "type": "long_flags",
+     "name": "driver attachments scaled",
+     "definition": "driver power export"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 48
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "unit_equipment_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 60,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "item^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "obje"
+      ]
+     }
+    },
+    {
+     "type": "short_integer",
+     "name": "count"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "unit_seat_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 284,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "string",
+     "name": "label"
+    },
+    {
+     "type": "string",
+     "name": "marker name^"
+    },
+    {
+     "type": "string",
+     "name": "submerged marker name#The position of this marker relative to the water determines whether the camera is above or below water."
+    },
+    {
+     "type": "real",
+     "name": "crouch height#The difference in the camera's height when the character crouches."
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "block",
+     "name": "camera tracks",
+     "definition": "unit_camera_track_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 48
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "acceleration scale"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 88
+    },
+    {
+     "type": "block",
+     "name": "ik markers",
+     "definition": "unit_seat_ik_marker_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "unit_seat_ik_marker_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 40,
+   "fields": [
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "string",
+     "name": "marker name^"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "unit class": {
+   "options": [
+    "light",
+    "medium",
+    "heavy"
+   ]
+  },
+  "flags": {
+   "options": [
+    "circular aiming"
+   ]
+  },
+  "driver power export": {
+   "options": [
+    "alpha",
+    "beta",
+    "gamma",
+    "delta"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "invisible",
+    "locked",
+    "driver",
+    "gunner",
+    "camera uses rider origin"
+   ]
+  }
+ },
+ "datas": {}
+}

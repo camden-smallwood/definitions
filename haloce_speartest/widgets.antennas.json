@@ -1,0 +1,142 @@
+{
+ "name": "widgets.antennas",
+ "tag": "ant!",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "antenna_block",
+ "blocks": {
+  "antenna_block": {
+   "max_count": 1,
+   "struct": "antenna_block_struct",
+   "max_count_string": "1"
+  },
+  "antenna_vertex_block": {
+   "max_count": 20,
+   "struct": "antenna_vertex_block_struct",
+   "max_count_string": "20"
+  }
+ },
+ "structs": {
+  "antenna_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 132,
+   "fields": [
+    {
+     "type": "string",
+     "name": "attachment marker name#the marker name where the antenna should be attached"
+    },
+    {
+     "type": "real",
+     "name": "lod distance#distance at which the sprites fade and are replaced by line primitives"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 28
+    },
+    {
+     "type": "tag_reference",
+     "name": "texture",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "explanation",
+     "name": "global multipliers",
+     "definition": "The physical properties of the flag are determined by multiplying these global coefficients by the per-vertex coefficients of the same names."
+    },
+    {
+     "type": "real_fraction",
+     "name": "spring strength coefficient#strength of the spring (larger values make the spring stronger)"
+    },
+    {
+     "type": "real_fraction",
+     "name": "spring damping coefficient#damping on the spring (larger values damp the antenna's motion more)"
+    },
+    {
+     "type": "real_fraction",
+     "name": "wind coefficient#degree to which wind affects the antenna (larger values make the antenna seem more responsive to the wind)"
+    },
+    {
+     "type": "real_fraction",
+     "name": "mass coefficient#degree to which gravity affects the antenna (larger values make the antenna seem heavier)"
+    },
+    {
+     "type": "block",
+     "name": "vertices",
+     "definition": "antenna_vertex_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "antenna_vertex_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 76,
+   "fields": [
+    {
+     "type": "real_fraction",
+     "name": "spring strength coefficient#strength of the spring (larger values make the spring stronger)"
+    },
+    {
+     "type": "real_fraction",
+     "name": "spring damping coefficient#damping on the spring (larger values damp the antenna's motion more)"
+    },
+    {
+     "type": "real_fraction",
+     "name": "wind coefficient#degree to which wind affects the antenna (larger values make the antenna seem more responsive to the wind)"
+    },
+    {
+     "type": "real_fraction",
+     "name": "mass coefficient#degree to which gravity affects the antenna (larger values make the antenna seem heavier)"
+    },
+    {
+     "type": "real_euler_angles_2d",
+     "name": "angles#direction toward next vertex"
+    },
+    {
+     "type": "real",
+     "name": "length:world units#distance between this vertex and the next"
+    },
+    {
+     "type": "short_integer",
+     "name": "sequence index#bitmap group sequence index for this vertex's texture"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color#color at this vertex"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "LOD color#color at this vertex for the low-LOD line primitives"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {},
+ "datas": {}
+}

@@ -1,0 +1,199 @@
+{
+ "name": "objects.lights",
+ "tag": "ligh",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "light",
+ "blocks": {
+  "light": {
+   "max_count": 1,
+   "struct": "light_struct",
+   "max_count_string": "1"
+  }
+ },
+ "structs": {
+  "light_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 152,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "real_argb_color",
+     "name": "light color"
+    },
+    {
+     "type": "real",
+     "name": "falloff radius:world units#the distance from its center where the light's intensity begins to decrease"
+    },
+    {
+     "type": "real",
+     "name": "cutoff radius:world units#the distance from its center where the light's intensity reaches zero (a cutoff radius of zero creates a light at infinity with no radius)"
+    },
+    {
+     "type": "angle",
+     "name": "falloff angle#the angle from its facing where the light's intensity begins to decrease"
+    },
+    {
+     "type": "angle",
+     "name": "cutoff angle#the angle from its facing where the light's intensity reaches zero (a cutoff angle of zero creates a non-directional point light)"
+    },
+    {
+     "type": "explanation",
+     "name": "lens flare",
+     "definition": ""
+    },
+    {
+     "type": "tag_reference",
+     "name": "lens flare",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "short_integer",
+     "name": "lens flare sequence index"
+    },
+    {
+     "type": "short_integer",
+     "name": "volumetric sequence index"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "lens flare color"
+    },
+    {
+     "type": "short_enum",
+     "name": "lens flare drawing mode",
+     "definition": "lens flare drawing mode"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "long_flags",
+     "name": "lens flare drawing flags",
+     "definition": "lens flare drawing flags"
+    },
+    {
+     "type": "real",
+     "name": "lens flare scale:pixels per world unit"
+    },
+    {
+     "type": "real",
+     "name": "volumetric scale:pixels per world unit"
+    },
+    {
+     "type": "angle",
+     "name": "lens flare rotation:degrees#the amount the lens flare will rotate as the viewing angle changes by 90 degrees"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 20
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "type": {
+   "options": [
+    "distant",
+    "point",
+    "spot"
+   ]
+  },
+  "flags": {
+   "options": [
+    "lens flare only",
+    "lens flare not screen facing"
+   ]
+  },
+  "lens flare drawing mode": {
+   "options": [
+    "opaque",
+    "opaque (scaled by fog)",
+    "multiply",
+    "invert*",
+    "  (unknown_alpha04)*",
+    "  (unknown_alpha05)*",
+    "  (transparent)",
+    "add",
+    "  (unknown12)",
+    "  (unknown13)",
+    "  (unknown_alpha14)",
+    "  (unknown_alpha15)",
+    "  (multiply)",
+    "  (unknown21)*",
+    "double multiply",
+    "  (unknown23)*",
+    "  (unknown_alpha24)*",
+    "  (unknown_alpha25)*",
+    "  (unknown30)",
+    "  (unknown31)",
+    "crystal",
+    "  (unknown33)",
+    "  (unknown_alpha34)",
+    "  (unknown_alpha35)",
+    "  (darken by alpha)*",
+    "  (unknown_alpha41)~",
+    "  (unknown_alpha42)*",
+    "  (unknown_alpha43)~",
+    "  (unknown_alpha44)*",
+    "  (reverse alpha blend)",
+    "  (darken by alpha)*",
+    "additive alpha blend~",
+    "  (unknown_alpha52)*",
+    "  (unknown_alpha53)~",
+    "alpha blend",
+    "  (unknown_alpha55)*"
+   ]
+  },
+  "lens flare drawing flags": {
+   "options": [
+    "unfogged",
+    "unfiltered",
+    "undithered",
+    "vertex color",
+    "vertex color add",
+    "vertex alpha",
+    "clamped",
+    "multitexture",
+    "alpha test",
+    "use render target"
+   ]
+  }
+ },
+ "datas": {}
+}

@@ -1,0 +1,300 @@
+{
+ "name": "contrails",
+ "tag": "cont",
+ "version": 2,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "contrail",
+ "blocks": {
+  "contrail": {
+   "max_count": 1,
+   "struct": "contrail_struct",
+   "max_count_string": "1"
+  },
+  "point state": {
+   "max_count": 16,
+   "struct": "point state_struct",
+   "max_count_string": "16"
+  }
+ },
+ "structs": {
+  "contrail_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "bitmap#this bitmap is used to texture the contrail",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "short_enum",
+     "name": "render type#this specifies how the contrail is oriented in space",
+     "definition": "render type"
+    },
+    {
+     "type": "short_enum",
+     "name": "render mode#this specifies how the contrail is rendered",
+     "definition": "render mode"
+    },
+    {
+     "type": "long_flags",
+     "name": "render flags#these specify how the contrail is rendered",
+     "definition": "render flags"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "explanation",
+     "name": "texture variables",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "texture repeats u#texture repeats per contrail segment"
+    },
+    {
+     "type": "real",
+     "name": "texture repeats v#texture repeats across contrail width"
+    },
+    {
+     "type": "real",
+     "name": "texture animation u:repeats per second#the texture along the contrail is animated by this value"
+    },
+    {
+     "type": "real",
+     "name": "texture animation v:repeats per second#the texture across the contrail is animated by this value"
+    },
+    {
+     "type": "explanation",
+     "name": "point creation",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "point generation rate:points per second#this many points are generated per second"
+    },
+    {
+     "type": "real",
+     "name": "point velocity fraction#fraction of the parent object's velocity given to each point's initial velocity"
+    },
+    {
+     "type": "real",
+     "name": "point velocity:world units per second#velocity along marker's forward vector added to each point's initial velocity"
+    },
+    {
+     "type": "real",
+     "name": "point velocity delta:world units per second#random velocity added to point velocity"
+    },
+    {
+     "type": "real",
+     "name": "point velocity error:world units per second#velocity in random direction added to each point's intial velocity"
+    },
+    {
+     "type": "real",
+     "name": "point velocity error delta:world units per second#random velocity added to point velocity error"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "block",
+     "name": "point states",
+     "definition": "point state"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "point state_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "scale flags#these flags determine which fields are scaled by the contrail density",
+     "definition": "scale flags"
+    },
+    {
+     "type": "explanation",
+     "name": "state timing",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "duration:seconds#the time a point spends in this state"
+    },
+    {
+     "type": "real",
+     "name": "duration delta:seconds#random time added to the duration"
+    },
+    {
+     "type": "real",
+     "name": "transition duration:seconds#the time a point takes to transition to the next state"
+    },
+    {
+     "type": "real",
+     "name": "transition duration delta:seconds#random time added to the transition duration"
+    },
+    {
+     "type": "explanation",
+     "name": "point variables",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "gravity scale#the point's gravity is multiplied by this value"
+    },
+    {
+     "type": "real",
+     "name": "air friction#fraction of the point's velocity lost to air friction per tick"
+    },
+    {
+     "type": "real",
+     "name": "water friction#fraction of the point's velocity lost to water friction per tick"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "real",
+     "name": "width:world units#contrail width at this point"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color#contrail color at this point"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "render type": {
+   "options": [
+    "vertical orientation",
+    "horizontal orientation",
+    "media mapped",
+    "ground mapped",
+    "viewer facing",
+    "linked",
+    "screen space"
+   ]
+  },
+  "render mode": {
+   "options": [
+    "opaque",
+    "opaque (scaled by fog)",
+    "multiply",
+    "invert*",
+    "  (unknown_alpha04)*",
+    "  (unknown_alpha05)*",
+    "  (transparent)",
+    "add",
+    "  (unknown12)",
+    "  (unknown13)",
+    "  (unknown_alpha14)",
+    "  (unknown_alpha15)",
+    "  (multiply)",
+    "  (unknown21)*",
+    "double multiply",
+    "  (unknown23)*",
+    "  (unknown_alpha24)*",
+    "  (unknown_alpha25)*",
+    "  (unknown30)",
+    "  (unknown31)",
+    "crystal",
+    "  (unknown33)",
+    "  (unknown_alpha34)",
+    "  (unknown_alpha35)",
+    "  (darken by alpha)*",
+    "  (unknown_alpha41)~",
+    "  (unknown_alpha42)*",
+    "  (unknown_alpha43)~",
+    "  (unknown_alpha44)*",
+    "  (reverse alpha blend)",
+    "  (darken by alpha)*",
+    "additive alpha blend~",
+    "  (unknown_alpha52)*",
+    "  (unknown_alpha53)~",
+    "alpha blend",
+    "  (unknown_alpha55)*"
+   ]
+  },
+  "render flags": {
+   "options": [
+    "unfogged",
+    "unfiltered",
+    "undithered",
+    "vertex color",
+    "vertex color add",
+    "vertex alpha",
+    "clamped",
+    "multitexture",
+    "alpha test",
+    "use render target"
+   ]
+  },
+  "flags": {
+   "options": [
+    "first point unfaded",
+    "last point unfaded",
+    "texture scale u scales",
+    "texture scale v scales",
+    "texture animation u scales",
+    "texture animation v scales",
+    "points start pinned to media",
+    "points start pinned to ground",
+    "points always pinned to media",
+    "points always pinned to ground",
+    "point generation rate scales",
+    "point velocity fraction scales",
+    "point velocity scales",
+    "point velocity delta scales",
+    "point velocity error scales",
+    "point velocity error delta scales"
+   ]
+  },
+  "scale flags": {
+   "options": [
+    "duration",
+    "duration delta",
+    "transition duration",
+    "transition duration delta",
+    "gravity",
+    "air friction",
+    "water friction",
+    "width",
+    "color alpha",
+    "color red",
+    "color green",
+    "color blue"
+   ]
+  }
+ },
+ "datas": {}
+}

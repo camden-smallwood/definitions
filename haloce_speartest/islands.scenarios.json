@@ -1,0 +1,293 @@
+{
+ "name": "islands.scenarios",
+ "tag": "isls",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "island_scenario_block",
+ "blocks": {
+  "island_scenario_block": {
+   "max_count": 1,
+   "struct": "island_scenario_block_struct",
+   "max_count_string": "1"
+  },
+  "marker_types_block": {
+   "max_count": 64,
+   "struct": "marker_types_block_struct",
+   "max_count_string": "64"
+  },
+  "markers_block": {
+   "max_count": 256,
+   "struct": "markers_block_struct",
+   "max_count_string": "256"
+  },
+  "structure_layer_block": {
+   "max_count": 128,
+   "struct": "structure_layer_block_struct",
+   "max_count_string": "128"
+  },
+  "structure_support_surface_block": {
+   "max_count": 128,
+   "struct": "structure_support_surface_block_struct",
+   "max_count_string": "128"
+  },
+  "structure_support_node_block": {
+   "max_count": 256,
+   "struct": "structure_support_node_block_struct",
+   "max_count_string": "256"
+  }
+ },
+ "structs": {
+  "island_scenario_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 220,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "materials group",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "matg"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "script",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "moov"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 68
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "marker types",
+     "definition": "marker_types_block"
+    },
+    {
+     "type": "block",
+     "name": "markers",
+     "definition": "markers_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "block",
+     "name": "structure layers*",
+     "definition": "structure_layer_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "marker_types_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "object^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "obje"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "markers_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 72,
+   "fields": [
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "short_block_index",
+     "name": "type index^",
+     "definition": "marker_types_block"
+    },
+    {
+     "type": "short_integer",
+     "name": "team index"
+    },
+    {
+     "type": "real_point_3d",
+     "name": "position"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "forward"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "up"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_layer_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 100,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "next layer index"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "z minimum"
+    },
+    {
+     "type": "long_integer",
+     "name": "unique identifier"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 64
+    },
+    {
+     "type": "block",
+     "name": "surfaces",
+     "definition": "structure_support_surface_block"
+    },
+    {
+     "type": "block",
+     "name": "nodes",
+     "definition": "structure_support_node_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_support_surface_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 28,
+   "fields": [
+    {
+     "type": "real",
+     "name": "a"
+    },
+    {
+     "type": "real",
+     "name": "b"
+    },
+    {
+     "type": "real",
+     "name": "c"
+    },
+    {
+     "type": "real_vector_3d",
+     "name": "normal"
+    },
+    {
+     "type": "char_integer",
+     "name": "terrain type"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 3
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "structure_support_node_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "negative surface index"
+    },
+    {
+     "type": "short_integer",
+     "name": "positive surface index"
+    },
+    {
+     "type": "short_integer",
+     "name": "negative node index"
+    },
+    {
+     "type": "short_integer",
+     "name": "positive node index"
+    },
+    {
+     "type": "real",
+     "name": "a"
+    },
+    {
+     "type": "real",
+     "name": "b"
+    },
+    {
+     "type": "real",
+     "name": "c"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {},
+ "datas": {}
+}

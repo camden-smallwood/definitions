@@ -1,0 +1,124 @@
+{
+ "name": "objects.damage",
+ "tag": "damg",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "damage_block",
+ "blocks": {
+  "damage_block": {
+   "max_count": 1,
+   "struct": "damage_block_struct",
+   "max_count_string": "1"
+  }
+ },
+ "structs": {
+  "damage_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "long_flags",
+     "name": "effect flags",
+     "definition": "effect flags"
+    },
+    {
+     "type": "real",
+     "name": "damage lower bound"
+    },
+    {
+     "type": "real",
+     "name": "damage upper bound"
+    },
+    {
+     "type": "real",
+     "name": "area radius"
+    },
+    {
+     "type": "real",
+     "name": "area arc"
+    },
+    {
+     "type": "real",
+     "name": "area rate of expansion"
+    },
+    {
+     "type": "real",
+     "name": "area damage at edge"
+    },
+    {
+     "type": "real",
+     "name": "damage to force multiplier"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 24
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "type": {
+   "options": [
+    "explosive",
+    "kinetic",
+    "slashing",
+    "crushing",
+    "heat",
+    "cold",
+    "electricity",
+    "acid",
+    "laser",
+    "plasma",
+    "microwave",
+    "energy3",
+    "suffocation",
+    "recharge",
+    "psi"
+   ]
+  },
+  "flags": {
+   "options": [
+    "detonates explosives",
+    "harmless",
+    "fatal",
+    "scaled"
+   ]
+  },
+  "effect flags": {
+   "options": [
+    "poison",
+    "paralysis",
+    "berserk",
+    "stun",
+    "blind",
+    "subdue",
+    "disarm"
+   ]
+  }
+ },
+ "datas": {}
+}

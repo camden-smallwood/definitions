@@ -1,0 +1,495 @@
+{
+ "name": "items.weapons",
+ "tag": "weap",
+ "version": 1,
+ "flags": 1,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "weapon_definition_block",
+ "blocks": {
+  "weapon_definition_block": {
+   "max_count": 1,
+   "struct": "weapon_definition_block_struct",
+   "max_count_string": "1"
+  },
+  "trigger_definition_block": {
+   "max_count": 3,
+   "struct": "trigger_definition_block_struct",
+   "max_count_string": "3"
+  },
+  "trigger_firing_effect_block": {
+   "max_count": 8,
+   "struct": "trigger_firing_effect_block_struct",
+   "max_count_string": "8"
+  }
+ },
+ "structs": {
+  "weapon_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 336,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "string",
+     "name": "label#the string used to match this weapon to an animation mode in the unit carrying it"
+    },
+    {
+     "type": "tag_reference",
+     "name": "overheated effect#overheated weapons continually emit this effect, scaled between 0.0 at the heat recovery threshold and 1.0 at the heat detonation threshold",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "maximum heat#the maximum heat value a weapon can achieve (should be greater than the three heat thresholds)"
+    },
+    {
+     "type": "real",
+     "name": "heat recovery threshold#the heat value a weapon must return to before leaving the overheated state, once it has become overheated in the first place"
+    },
+    {
+     "type": "real",
+     "name": "overheated threshold#the heat value over which a weapon first becomes overheated (should be greater than the heat recovery threshold)"
+    },
+    {
+     "type": "real",
+     "name": "heat detonation threshold#the heat value above which the weapon has a chance of exploding each time it is fired"
+    },
+    {
+     "type": "real_fraction",
+     "name": "heat detonation fraction#the percent chance (between 0.0 and 1.0) the weapon will explode when fired over the heat detonation threshold"
+    },
+    {
+     "type": "real",
+     "name": "heat loss per second#the amount of heat lost each second when the weapon is not being fired"
+    },
+    {
+     "type": "real",
+     "name": "near reticle range:world units#the range at which the closer of the two static target reticles will be drawn"
+    },
+    {
+     "type": "real",
+     "name": "far reticle range:world units#the range at which the farther of the two static target reticles will be drawn"
+    },
+    {
+     "type": "real",
+     "name": "intersection reticle range#the maximum range at which the dynamic target reticle will be drawn"
+    },
+    {
+     "type": "real",
+     "name": "maximum angular recoil velocity:degrees per second#this is the largest angular recoil"
+    },
+    {
+     "type": "angle",
+     "name": "recoil angular deceleration:degrees per second squared#"
+    },
+    {
+     "type": "short_enum",
+     "name": "alpha attachment mode",
+     "definition": "alpha attachment mode"
+    },
+    {
+     "type": "short_enum",
+     "name": "beta attachment mode",
+     "definition": "alpha attachment mode"
+    },
+    {
+     "type": "short_enum",
+     "name": "gamma attachment mode",
+     "definition": "alpha attachment mode"
+    },
+    {
+     "type": "short_enum",
+     "name": "delta attachment mode",
+     "definition": "alpha attachment mode"
+    },
+    {
+     "type": "angle",
+     "name": "aiming velocity:degrees per second#the maximum angular speed the weapon can be aimed (lower numbers will make the weapon aim more sluggishly)"
+    },
+    {
+     "type": "angle",
+     "name": "aiming acceleration:degrees per second squared#the rate at which the maximum angular speed, above, is achieved (numbers lower than the maximum velocity, above, will make aiming even more sluggish)"
+    },
+    {
+     "type": "long_flags",
+     "name": "attachments active when ready",
+     "definition": "attachments active when ready"
+    },
+    {
+     "type": "tag_reference",
+     "name": "HUD name#this weapon's name in the heads up display",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "str#"
+      ]
+     }
+    },
+    {
+     "type": "rectangle_2d",
+     "name": "HUD name rectangle#pixel coordinates for the weapon name in the heads up display"
+    },
+    {
+     "type": "rectangle_2d",
+     "name": "HUD animation rectangle#pixel coordinates for the weapon image animation in the heads up display"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 48
+    },
+    {
+     "type": "tag_reference",
+     "name": "targeting bitmaps#sprites for the three target reticles (far, near, intersection)",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "interface bitmaps#graphics for the weapon panel in the heads up display",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "triggers#every weapon must have triggers to fire",
+     "definition": "trigger_definition_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "trigger_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 356,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "tag_reference",
+     "name": "charging effect#the charging effect is created once when the trigger begins to charge",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "charged effect#the charged effect is continually emitted as long as the weapon is charged, scaled between 0.0 and 1.0 (at charged time)",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "reloading effect#the effect created each time the weapon is reloaded",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 40
+    },
+    {
+     "type": "tag_reference",
+     "name": "magazine object#the object this weapon uses for ammunition",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "obje"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "initial rounds per second#the number of firing effects created per second when the weapon is initially fired"
+    },
+    {
+     "type": "real",
+     "name": "final rounds per second#the number of firing effects created per second after the weapon has been fired for firing acceleration time, below"
+    },
+    {
+     "type": "real",
+     "name": "firing acceleration time:seconds#the continuous firing time it takes for the weapon to achieve its final rounds per second"
+    },
+    {
+     "type": "real",
+     "name": "firing deceleration time:seconds#the continuous idle time it takes for the weapon to return from its final rounds per second to its initial"
+    },
+    {
+     "type": "real_fraction",
+     "name": "initial error#the accuracy (between 0.0 and 1.0) of when the weapon is initially fired"
+    },
+    {
+     "type": "real_fraction",
+     "name": "final error#the accuracy (between 0.0 and 1.0) of the weapon after it has been continually fired for error acceleration time, below"
+    },
+    {
+     "type": "real",
+     "name": "error acceleration time:seconds#the continuous firing time it takes for the weapon to achieve its final error"
+    },
+    {
+     "type": "real",
+     "name": "error deceleration time:seconds#the continuous idle time it takes for the weapon to return to its initial error"
+    },
+    {
+     "type": "real",
+     "name": "reload time:seconds#the length of time it takes to load a single magazine into the weapon"
+    },
+    {
+     "type": "short_integer",
+     "name": "rounds per magazine#the number of rounds loaded into the gun for each magazine processed"
+    },
+    {
+     "type": "short_integer",
+     "name": "rounds recharged per second#the number of rounds recharged 'magically' by the weapon every second"
+    },
+    {
+     "type": "short_integer",
+     "name": "rounds per row#the number of rounds displayed in a single row of the weapon's heads up display"
+    },
+    {
+     "type": "short_integer",
+     "name": "rounds per shot#the number of rounds expended to create a single firing effect"
+    },
+    {
+     "type": "short_integer",
+     "name": "minimum initial rounds#the minimum number of rounds necessary to fire the weapon"
+    },
+    {
+     "type": "short_integer",
+     "name": "maximum rounds loaded#the maximum number of rounds which can be loaded into the weapon (allows for multiple magazines to be loaded if greater than rounds per magazine, above)"
+    },
+    {
+     "type": "real",
+     "name": "recoil translation acceleration:world units per second squared#the instantaneous acceleration applied to the user of the weapon in the opposite direction it is fired"
+    },
+    {
+     "type": "angle",
+     "name": "recoil angular acceleration:degrees per second squared#the instantaneous acceleration applied to the pitch (up/down) aiming angles of the user of this weapon each time it is fired"
+    },
+    {
+     "type": "real",
+     "name": "heat generated per round#the amount of heat generated each time the trigger is fired"
+    },
+    {
+     "type": "real",
+     "name": "charging time:seconds#the amount of time it takes for this trigger to become fully charged"
+    },
+    {
+     "type": "real",
+     "name": "charged time:seconds#the amount of time this trigger can be charged before becoming overcharged"
+    },
+    {
+     "type": "real_fraction",
+     "name": "blurred rate of fire#a percentage between 0 and 1 which controls how soon in its firing animation the weapon blurs"
+    },
+    {
+     "type": "real",
+     "name": "ejection port recovery time#the amount of time (in seconds) it takes for the ejection port to transition from 1.0 (open) to 0.0 (closed) after a shot has been fired"
+    },
+    {
+     "type": "rectangle_2d",
+     "name": "HUD ammunition rectangle#the pixel coordinates of the ammunition display rectangle in the heads up display"
+    },
+    {
+     "type": "rectangle_2d",
+     "name": "HUD magazines rectangle#the pixel coordinates for the number of magazines remaining in the heads up display"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 36
+    },
+    {
+     "type": "block",
+     "name": "firing effects#firing effects determine what happens when this trigger is fired",
+     "definition": "trigger_firing_effect_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "trigger_firing_effect_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 276,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "shot count lower bound#the minimum number of times this firing effect will be used, once it has been chosen"
+    },
+    {
+     "type": "short_integer",
+     "name": "shot count upper bound#the maximum number of times this firing effect will be used, once it has been chosen"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 32
+    },
+    {
+     "type": "tag_reference",
+     "name": "firing effect#this effect is used when the weapon is loaded and fired normally",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "overheated effect#this effect is used when the weapon is loaded but fired while overheated",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "empty effect#this effect is used when the weapon is not loaded",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "underwater effect#this effect is used when the weapon is loaded and fired underwater",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "in vacuum effect#this effect is used when the weapon is loaded and fired in a vacuum",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 40
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "vertical heat display",
+    "mutually exclusive triggers"
+   ]
+  },
+  "alpha attachment mode": {
+   "options": [
+    "none",
+    "heat",
+    "primary ammunition",
+    "secondary ammunition",
+    "combined ammunition",
+    "primary rate of fire",
+    "secondary rate of fire",
+    "combined rate of fire",
+    "ready",
+    "primary ejection port",
+    "secondary ejection port",
+    "combined ejection port",
+    "unknown3",
+    "heat (additive)",
+    "primary ammunition (additive)",
+    "secondary ammunition (additive)",
+    "combined ammunition (additive)",
+    "primary rate of fire (additive)",
+    "secondary rate of fire (additive)",
+    "combined rate of fire (additive)",
+    "ready (additive)",
+    "primary ejection port (additive)",
+    "secondary ejection port (additive)",
+    "combined ejection port (additive)",
+    "unknown3 (additive)"
+   ]
+  },
+  "attachments active when ready": {
+   "options": [
+    "alpha",
+    "beta",
+    "gamma",
+    "delta"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "uses shared ammunition#this trigger shares ammunition with the primary trigger (ignored for the primary trigger)",
+    "vertical ammo display#the ammunition for this trigger is displayed vertically in the heads up display",
+    "explodes when overcharged#this weapon will explode if overcharged (only valid for triggers with non-zero charging times)",
+    "fires when overcharged#this weapon will fire if overcharged (only valid for triggers with non-zero charging times)",
+    "tracks fired projectile",
+    "exclusive reloading#while this trigger is being reloaded, the weapon cannot fire",
+    "random firing effects#rather than being chosen sequentially, firing effects are picked randomly",
+    "can fire with partial ammo#allows a weapon to be fired as long as there is a non-zero amount of ammunition loaded",
+    "does not repeat automatically#once fired, this trigger must be released and pressed to fire again",
+    "locks in on/off state#once depressed, this trigger must be released and pressed again to turn it off (and likewise to turn it back on)",
+    "primary trigger required#the primary trigger must be at full rate of fire before this trigger can be used",
+    "absolute ROF animation#the current frame in the rate of fire animation directly proportional to the actual rate of fire of the weapon (i.e., frame zero if not firing, last frame if firing at full speed"
+   ]
+  }
+ },
+ "datas": {}
+}

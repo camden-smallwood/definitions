@@ -1,0 +1,126 @@
+{
+ "name": "sounds.definitions",
+ "tag": "snd!",
+ "version": 2,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "sound_definition_block",
+ "blocks": {
+  "sound_definition_block": {
+   "max_count": 1,
+   "struct": "sound_definition_block_struct",
+   "max_count_string": "1"
+  },
+  "sound_permutation_block": {
+   "max_count": 32,
+   "struct": "sound_permutation_block_struct",
+   "max_count_string": "32"
+  }
+ },
+ "structs": {
+  "sound_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 184,
+   "fields": [
+    {
+     "type": "real",
+     "name": "skip fraction#a non-zero skip fraction will cause this sound to be skipped entirely skip fraction % of the time"
+    },
+    {
+     "type": "real",
+     "name": "power#base power level of sound"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "real",
+     "name": "priority#used to influence whether a sound is played or not given limited channels"
+    },
+    {
+     "type": "real",
+     "name": "outer cone gain#attenuation of sound outside of outer cone angle"
+    },
+    {
+     "type": "real",
+     "name": "inner cone angle#inside of inner cone angle sound is played at volume determined by its power and spatial relationship to the listener"
+    },
+    {
+     "type": "real",
+     "name": "outer cone angle#outside of outer cone angle, sound is scaled by the outer cone volume; between the inner cone angle and the outer cone angle the sound is scaled linearly from the outer cone gain to 1.0"
+    },
+    {
+     "type": "real",
+     "name": "random pitch low range#pitch shift is between random pitch low range and random pitch high range"
+    },
+    {
+     "type": "real",
+     "name": "random pitch high range#pitch shift is between random pitch low range and random pitch high range"
+    },
+    {
+     "type": "real",
+     "name": "random gain low range#gain modifier is between random gain low range and random gain high range"
+    },
+    {
+     "type": "real",
+     "name": "random gain high range#gain modifier is between random gain low range and random gain high range"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 56
+    },
+    {
+     "type": "block",
+     "name": "permutations",
+     "definition": "sound_permutation_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 64
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "sound_permutation_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 44,
+   "fields": [
+    {
+     "type": "real",
+     "name": "skip fraction#a non-zero skip fraction will cause this permutation to be skipped skip fraction % of the time; instead a different permutation will be tried; if all permutations fail their skip fraction test, the sound will not be played"
+    },
+    {
+     "type": "tag_reference",
+     "name": "sound sample",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "snpm"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {},
+ "datas": {}
+}

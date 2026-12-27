@@ -1,0 +1,567 @@
+{
+ "name": "particle systems",
+ "tag": "pctl",
+ "version": 3,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "particle_system_block",
+ "blocks": {
+  "particle_system_block": {
+   "max_count": 1,
+   "struct": "particle_system_block_struct",
+   "max_count_string": "1"
+  },
+  "particle_system_physics_constants_block": {
+   "max_count": 16,
+   "struct": "particle_system_physics_constants_block_struct",
+   "max_count_string": "16"
+  },
+  "particle_system_types_block": {
+   "max_count": 4,
+   "struct": "particle_system_types_block_struct",
+   "max_count_string": "4"
+  },
+  "particle_system_type_states_block": {
+   "max_count": 8,
+   "struct": "particle_system_type_states_block_struct",
+   "max_count_string": "8"
+  },
+  "particle_system_type_particle_states_block": {
+   "max_count": 8,
+   "struct": "particle_system_type_particle_states_block_struct",
+   "max_count_string": "8"
+  }
+ },
+ "structs": {
+  "particle_system_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "explanation",
+     "name": "system behavior",
+     "definition": "These settings affect the behavior of the system's origin."
+    },
+    {
+     "type": "real",
+     "name": "gravity scale"
+    },
+    {
+     "type": "real",
+     "name": "density"
+    },
+    {
+     "type": "real",
+     "name": "air friction"
+    },
+    {
+     "type": "real",
+     "name": "water friction"
+    },
+    {
+     "type": "real",
+     "name": "ground friction"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 72
+    },
+    {
+     "type": "short_enum",
+     "name": "system update physics",
+     "definition": "system update physics"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "long_flags",
+     "name": "physics flags",
+     "definition": "physics flags"
+    },
+    {
+     "type": "block",
+     "name": "physics constants",
+     "definition": "particle_system_physics_constants_block"
+    },
+    {
+     "type": "block",
+     "name": "particle types",
+     "definition": "particle_system_types_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "particle_system_physics_constants_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "real",
+     "name": "k#The meaning of this constant depends on the selected physics creation/update function."
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "particle_system_types_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_integer",
+     "name": "initial particle count"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "short_enum",
+     "name": "complex sprite render modes",
+     "definition": "complex sprite render modes"
+    },
+    {
+     "type": "short_enum",
+     "name": "simple sprite render modes",
+     "definition": "simple sprite render modes"
+    },
+    {
+     "type": "real",
+     "name": "gravity scale"
+    },
+    {
+     "type": "real",
+     "name": "density"
+    },
+    {
+     "type": "real",
+     "name": "air friction"
+    },
+    {
+     "type": "real",
+     "name": "water friction"
+    },
+    {
+     "type": "real",
+     "name": "ground friction"
+    },
+    {
+     "type": "real_fraction",
+     "name": "elasticity#elasticity of collisions with the ground. (1 is perfectly elastic, 0 is inelastic)"
+    },
+    {
+     "type": "real",
+     "name": "radius:world units"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "short_enum",
+     "name": "particle creation physics#This controls the initial placement of particles.",
+     "definition": "particle creation physics"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "long_flags",
+     "name": "physics flags",
+     "definition": "physics flags"
+    },
+    {
+     "type": "block",
+     "name": "physics constants",
+     "definition": "particle_system_physics_constants_block"
+    },
+    {
+     "type": "block",
+     "name": "states",
+     "definition": "particle_system_type_states_block"
+    },
+    {
+     "type": "block",
+     "name": "particle states",
+     "definition": "particle_system_type_particle_states_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "particle_system_type_states_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 192,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "real",
+     "name": "duration lower bound:seconds#Minimum time in this state."
+    },
+    {
+     "type": "real",
+     "name": "duration upper bound:seconds#Maximum time in this state."
+    },
+    {
+     "type": "real",
+     "name": "transition time lower bound:seconds#Minimum time spent in transition to next state."
+    },
+    {
+     "type": "real",
+     "name": "transition time upper bound:seconds#Maximum time spent in transition to next state."
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "real",
+     "name": "scale multiplier#This value will be multiplied into the scale computed by the particles' state."
+    },
+    {
+     "type": "real",
+     "name": "animation_rate_multiplier#This value will be multiplied into the animation rate computed by the particles' state."
+    },
+    {
+     "type": "real",
+     "name": "rotation rate multiplier#This value will be multiplied into the rotation rate computed by the particles' state."
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color multiplier#This value will be multiplied into the color computed by the particles' state."
+    },
+    {
+     "type": "real",
+     "name": "gravity scale multiplier#This value will be multiplied into the gravity scale computed by the type."
+    },
+    {
+     "type": "real",
+     "name": "density multiplier#This value will be multiplied into the density computed by the type."
+    },
+    {
+     "type": "real",
+     "name": "air friction multiplier#This value will be multiplied into the air friction computed by the type."
+    },
+    {
+     "type": "real",
+     "name": "water friction multiplier#This value will be multiplied into the water friction computed by the type."
+    },
+    {
+     "type": "real",
+     "name": "ground friction multiplier#This value will be multiplied into the ground friction computed by the type."
+    },
+    {
+     "type": "real",
+     "name": "elasticity multiplier#This value will be multiplied into the elasticity computed by the type."
+    },
+    {
+     "type": "real",
+     "name": "radius multiplier#This value will be multiplied into the radius computed by the type."
+    },
+    {
+     "type": "real",
+     "name": "minimum particle count"
+    },
+    {
+     "type": "real",
+     "name": "particle creation rate:particles per second"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 60
+    },
+    {
+     "type": "short_enum",
+     "name": "particle creation physics#This controls the placement of particles created during this state.",
+     "definition": "particle creation physics"
+    },
+    {
+     "type": "short_enum",
+     "name": "particle update physics#This controls the motion of particles during this state.",
+     "definition": "particle update physics"
+    },
+    {
+     "type": "block",
+     "name": "physics constants",
+     "definition": "particle_system_physics_constants_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "particle_system_type_particle_states_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 256,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "real",
+     "name": "duration lower bound:seconds#Minimum time in this state."
+    },
+    {
+     "type": "real",
+     "name": "duration upper bound:seconds#Maximum time in this state."
+    },
+    {
+     "type": "real",
+     "name": "transition time lower bound:seconds#Minimum time spent in transition to next state."
+    },
+    {
+     "type": "real",
+     "name": "transition time upper bound:seconds#Maximum time spent in transition to next state."
+    },
+    {
+     "type": "tag_reference",
+     "name": "bitmaps",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "short_integer",
+     "name": "sequence index"
+    },
+    {
+     "type": "short_enum",
+     "name": "transfer mode",
+     "definition": "transfer mode"
+    },
+    {
+     "type": "long_flags",
+     "name": "render flags",
+     "definition": "render flags"
+    },
+    {
+     "type": "real",
+     "name": "scale lower bound:world units per pixel#Lower bound on the random scale for particles."
+    },
+    {
+     "type": "real",
+     "name": "scale upper bound:world units per pixel#Upper bound on the random scale for particles."
+    },
+    {
+     "type": "real",
+     "name": "animation rate lower bound:frames per second#Lower bound on the random animation rate for particles."
+    },
+    {
+     "type": "real",
+     "name": "animation rate upper bound:frames per second#Upper bound on the random animation rate for particles."
+    },
+    {
+     "type": "angle",
+     "name": "rotation rate lower bound:degrees per second#Lower bound on the random rotation rate for particles."
+    },
+    {
+     "type": "angle",
+     "name": "rotation rate upper bound:degrees per second#Upper bound on the random rotation rate for particles."
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color 1#Particle will have a random color in the range determined by these two colors."
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color 2#Particle will have a random color in the range determined by these two colors."
+    },
+    {
+     "type": "real",
+     "name": "gravity scale multiplier#This value will be multiplied into the gravity scale computed by the type."
+    },
+    {
+     "type": "real",
+     "name": "density multiplier#This value will be multiplied into the density computed by the type."
+    },
+    {
+     "type": "real",
+     "name": "air friction multiplier#This value will be multiplied into the air friction computed by the type."
+    },
+    {
+     "type": "real",
+     "name": "water friction multiplier#This value will be multiplied into the water friction computed by the type."
+    },
+    {
+     "type": "real",
+     "name": "ground friction multiplier#This value will be multiplied into the ground friction computed by the type."
+    },
+    {
+     "type": "real",
+     "name": "elasticity multiplier#This value will be multiplied into the elasticity computed by the type."
+    },
+    {
+     "type": "real",
+     "name": "radius multiplier#This value will be multiplied into the radius computed by the type."
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 64
+    },
+    {
+     "type": "block",
+     "name": "physics constants",
+     "definition": "particle_system_physics_constants_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "system update physics": {
+   "options": [
+    "default",
+    "explosion"
+   ]
+  },
+  "physics flags": {
+   "options": []
+  },
+  "flags": {
+   "options": [
+    "type states loop",
+    "... forward/backward",
+    "particle states loop",
+    "... forward/backward",
+    "particles die in water",
+    "particles die in air",
+    "particles die on ground",
+    "rotational sprites animate sideways#if the complex sprite mode is rotational and this flag is set, the sideways sequence is contains an animation rather than a set of permutations.",
+    "disabled",
+    "tint by effect color",
+    "initial count scales with effect",
+    "minimum count scales with effect",
+    "creation rate scales with effect",
+    "scale scales with effect",
+    "animation rate scales with effect",
+    "rotation rate scales with effect"
+   ]
+  },
+  "complex sprite render modes": {
+   "options": [
+    "simple",
+    "rotational"
+   ]
+  },
+  "simple sprite render modes": {
+   "options": [
+    "screen facing",
+    "parallel to direction",
+    "perpendicular to direction"
+   ]
+  },
+  "particle creation physics": {
+   "options": [
+    "default",
+    "explosion",
+    "jet"
+   ]
+  },
+  "particle update physics": {
+   "options": [
+    "default"
+   ]
+  },
+  "transfer mode": {
+   "options": [
+    "opaque",
+    "opaque (scaled by fog)",
+    "multiply",
+    "invert*",
+    "  (unknown_alpha04)*",
+    "  (unknown_alpha05)*",
+    "  (transparent)",
+    "add",
+    "  (unknown12)",
+    "  (unknown13)",
+    "  (unknown_alpha14)",
+    "  (unknown_alpha15)",
+    "  (multiply)",
+    "  (unknown21)*",
+    "double multiply",
+    "  (unknown23)*",
+    "  (unknown_alpha24)*",
+    "  (unknown_alpha25)*",
+    "  (unknown30)",
+    "  (unknown31)",
+    "crystal",
+    "  (unknown33)",
+    "  (unknown_alpha34)",
+    "  (unknown_alpha35)",
+    "  (darken by alpha)*",
+    "  (unknown_alpha41)~",
+    "  (unknown_alpha42)*",
+    "  (unknown_alpha43)~",
+    "  (unknown_alpha44)*",
+    "  (reverse alpha blend)",
+    "  (darken by alpha)*",
+    "additive alpha blend~",
+    "  (unknown_alpha52)*",
+    "  (unknown_alpha53)~",
+    "alpha blend",
+    "  (unknown_alpha55)*"
+   ]
+  },
+  "render flags": {
+   "options": [
+    "unfogged",
+    "unfiltered",
+    "undithered",
+    "vertex color",
+    "vertex color add",
+    "vertex alpha",
+    "clamped",
+    "multitexture",
+    "alpha test",
+    "use render target"
+   ]
+  }
+ },
+ "datas": {}
+}

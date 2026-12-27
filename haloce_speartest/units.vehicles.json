@@ -1,0 +1,205 @@
+{
+ "name": "units.vehicles",
+ "tag": "vehi",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "vehicle",
+ "blocks": {
+  "vehicle": {
+   "max_count": 1,
+   "struct": "vehicle_struct",
+   "max_count_string": "1"
+  }
+ },
+ "structs": {
+  "vehicle_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 256,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "maximum forward speed"
+    },
+    {
+     "type": "real",
+     "name": "maximum reverse speed"
+    },
+    {
+     "type": "real",
+     "name": "speed acceleration"
+    },
+    {
+     "type": "real",
+     "name": "speed deceleration"
+    },
+    {
+     "type": "real",
+     "name": "maximum left turn"
+    },
+    {
+     "type": "real",
+     "name": "maximum right turn (negative)"
+    },
+    {
+     "type": "real",
+     "name": "wheel circumference"
+    },
+    {
+     "type": "real",
+     "name": "turn rate"
+    },
+    {
+     "type": "real",
+     "name": "blur speed"
+    },
+    {
+     "type": "short_enum",
+     "name": "attachment alpha",
+     "definition": "attachment alpha"
+    },
+    {
+     "type": "short_enum",
+     "name": "attachment beta",
+     "definition": "attachment alpha"
+    },
+    {
+     "type": "short_enum",
+     "name": "attachment gamma",
+     "definition": "attachment alpha"
+    },
+    {
+     "type": "short_enum",
+     "name": "attachment delta",
+     "definition": "attachment alpha"
+    },
+    {
+     "type": "real",
+     "name": "slipping friction force threshold"
+    },
+    {
+     "type": "real",
+     "name": "slipping friction force maximum"
+    },
+    {
+     "type": "real",
+     "name": "slipping effect angle"
+    },
+    {
+     "type": "real",
+     "name": "maximum left sidestep"
+    },
+    {
+     "type": "real",
+     "name": "maximum right sidestep"
+    },
+    {
+     "type": "real",
+     "name": "sidestep acceleration"
+    },
+    {
+     "type": "real",
+     "name": "sidestep deceleration"
+    },
+    {
+     "type": "string",
+     "name": "blurred permutation name"
+    },
+    {
+     "type": "real",
+     "name": "fixed gun yaw"
+    },
+    {
+     "type": "real",
+     "name": "fixed gun pitch"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 136
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "speed wakes physics",
+    "turn wakes physics",
+    "driver power wakes physics",
+    "gunner power wakes physics",
+    "control opposite speed sets brake"
+   ]
+  },
+  "type": {
+   "options": [
+    "human tank",
+    "human jeep",
+    "human boat",
+    "human plane",
+    "alien scout",
+    "alien fighter"
+   ]
+  },
+  "attachment alpha": {
+   "options": [
+    "none",
+    "speed absolute",
+    "speed forward",
+    "speed backward",
+    "sidestep absolute",
+    "sidestep left",
+    "sidestep right",
+    "speed sidestep maximum",
+    "turn absolute",
+    "turn left",
+    "turn right",
+    "crouch",
+    "jump",
+    "walk",
+    "velocity air",
+    "velocity water",
+    "velocity ground",
+    "velocity forward",
+    "velocity left",
+    "velocity up",
+    "left tread position",
+    "right tread position",
+    "left tread velocity",
+    "right tread velocity",
+    "front left tire position",
+    "front right tire position",
+    "back left tire position",
+    "back right tire position",
+    "front left tire velocity",
+    "front right tire velocity",
+    "back left tire velocity",
+    "back right tire velocity",
+    "chucky sack"
+   ]
+  }
+ },
+ "datas": {}
+}

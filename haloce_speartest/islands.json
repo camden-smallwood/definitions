@@ -1,0 +1,268 @@
+{
+ "name": "islands",
+ "tag": "isla",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "island_block",
+ "blocks": {
+  "island_block": {
+   "max_count": 1,
+   "struct": "island_block_struct",
+   "max_count_string": "1"
+  },
+  "detail_objects_block": {
+   "max_count": 15000,
+   "struct": "detail_objects_block_struct",
+   "max_count_string": "15000"
+  },
+  "invisible_cells_block": {
+   "max_count": 32,
+   "struct": "invisible_cells_block_struct",
+   "max_count_string": "32"
+  }
+ },
+ "structs": {
+  "island_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 636,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "type",
+     "definition": "type"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "short_integer",
+     "name": "page width*"
+    },
+    {
+     "type": "short_integer",
+     "name": "page height*"
+    },
+    {
+     "type": "short_integer",
+     "name": "submesh width*"
+    },
+    {
+     "type": "short_integer",
+     "name": "submesh height*"
+    },
+    {
+     "type": "short_integer",
+     "name": "cell width*"
+    },
+    {
+     "type": "short_integer",
+     "name": "cell height*"
+    },
+    {
+     "type": "real",
+     "name": "minimum height:world units#the minimum height value used when importing and exporting tiff height maps"
+    },
+    {
+     "type": "real",
+     "name": "maximum height:world units#the maximum height value used when importing and exporting tiff height maps"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 80
+    },
+    {
+     "type": "tag_reference",
+     "name": "detail maps",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "detail objects",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "deta"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "weather system",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "weat"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 40
+    },
+    {
+     "type": "rectangle_2d",
+     "name": "overhead map bounds:pixels#the rectangle within the overhead map bitmap corresponding to the area of the island"
+    },
+    {
+     "type": "tag_reference",
+     "name": "overhead map bitmaps#the bitmaps collection containing the graphics for the overhead map",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 160
+    },
+    {
+     "type": "real_argb_color",
+     "name": "overlay color"
+    },
+    {
+     "type": "short_integer",
+     "name": ""
+    },
+    {
+     "type": "short_integer",
+     "name": ""
+    },
+    {
+     "type": "data",
+     "name": "overlay*",
+     "definition": "overlay"
+    },
+    {
+     "type": "data",
+     "name": "cells*",
+     "definition": "mesh cells"
+    },
+    {
+     "type": "data",
+     "name": "submesh cells*",
+     "definition": "submesh cells"
+    },
+    {
+     "type": "data",
+     "name": "editor preferences*",
+     "definition": "editor preferences data"
+    },
+    {
+     "type": "block",
+     "name": "detail objects*",
+     "definition": "detail_objects_block"
+    },
+    {
+     "type": "block",
+     "name": "invisible cells*",
+     "definition": "invisible_cells_block"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 36
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "detail_objects_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 8,
+   "fields": [
+    {
+     "type": "char_integer",
+     "name": "type*"
+    },
+    {
+     "type": "char_integer",
+     "name": "submesh x*"
+    },
+    {
+     "type": "char_integer",
+     "name": "submesh y*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 3
+    },
+    {
+     "type": "char_integer",
+     "name": "x*"
+    },
+    {
+     "type": "char_integer",
+     "name": "y*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "invisible_cells_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 4,
+   "fields": [
+    {
+     "type": "point_2d",
+     "name": "point"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": []
+  },
+  "type": {
+   "options": [
+    "single-player entry point",
+    "single-player",
+    "network"
+   ]
+  }
+ },
+ "datas": {
+  "overlay": {
+   "max_size": 1048576
+  },
+  "mesh cells": {
+   "max_size": 4210704
+  },
+  "submesh cells": {
+   "max_size": 262144
+  },
+  "editor preferences data": {
+   "max_size": 1024
+  }
+ }
+}

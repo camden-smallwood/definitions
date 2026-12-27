@@ -1,0 +1,54 @@
+{
+ "name": "preferences.sound",
+ "tag": "sdpf",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "sound_preferences_block",
+ "blocks": {
+  "sound_preferences_block": {
+   "max_count": 1,
+   "struct": "sound_preferences_block_struct",
+   "max_count_string": "1"
+  }
+ },
+ "structs": {
+  "sound_preferences_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 536,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "playback mode"
+    },
+    {
+     "type": "short_integer",
+     "name": "total voices"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 512
+    },
+    {
+     "type": "data",
+     "name": "sound device specific data",
+     "definition": "sound device speicific data"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {},
+ "datas": {
+  "sound device speicific data": {
+   "max_size": 4096
+  }
+ }
+}

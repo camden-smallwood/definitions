@@ -1,0 +1,263 @@
+{
+ "name": "spheroids",
+ "tag": "boom",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "spheroid_block",
+ "blocks": {
+  "spheroid_block": {
+   "max_count": 1,
+   "struct": "spheroid_block_struct",
+   "max_count_string": "1"
+  },
+  "spheroid_shell_block": {
+   "max_count": 5,
+   "struct": "spheroid_shell_block_struct",
+   "max_count_string": "5"
+  },
+  "spheroid_state_block": {
+   "max_count": 5,
+   "struct": "spheroid_state_block_struct",
+   "max_count_string": "5"
+  }
+ },
+ "structs": {
+  "spheroid_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "real",
+     "name": "total lifetime:seconds#duration of the spheroids life or, if periodic, duration of one period"
+    },
+    {
+     "type": "tag_reference",
+     "name": "long distance bitmap#when far away spheroid will be rendered as a single sprite animation",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "air friction"
+    },
+    {
+     "type": "real",
+     "name": "water friction"
+    },
+    {
+     "type": "real",
+     "name": "gravity scale#scale gravity by this value (negative values will create upward acceleration)"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 56
+    },
+    {
+     "type": "block",
+     "name": "shells#the spheroid is composed of one or more concentric spherical shells",
+     "definition": "spheroid_shell_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "spheroid_shell_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "long_flags",
+     "name": "render flags",
+     "definition": "render flags"
+    },
+    {
+     "type": "short_enum",
+     "name": "render mode",
+     "definition": "render mode"
+    },
+    {
+     "type": "short_integer",
+     "name": "noise angular frequency:waves per circumference#frequency of noise function waves with respect to angle around the sphere"
+    },
+    {
+     "type": "tag_reference",
+     "name": "texture",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 64
+    },
+    {
+     "type": "block",
+     "name": "states#the shell's behavior over time is defined by two or more states",
+     "definition": "spheroid_state_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "spheroid_state_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "real_fraction",
+     "name": "time#time at which this state begins (relative to lifetime of spheroid)"
+    },
+    {
+     "type": "short_integer",
+     "name": "bitmap index#texture bitmap at this state"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "radius:world units#radius of this shell at this state (radii of shells must be sorted largest to smallest at all time)"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color"
+    },
+    {
+     "type": "explanation",
+     "name": "noise",
+     "definition": "the sphere for this shell will be distorted by a noise wave function of time and angle"
+    },
+    {
+     "type": "real_fraction",
+     "name": "noise multiplier#maximum radius noise as a fraction of the radius"
+    },
+    {
+     "type": "real",
+     "name": "noise time frequency:waves per second#frequency of noise waves with respect to time"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "angle",
+     "name": "rotation lower bound:degrees per second#minimum random rotation speed"
+    },
+    {
+     "type": "angle",
+     "name": "rotation upper bound:degrees per second#maximum random rotation speed"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 12
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "periodic#cycles through lifetime indefinitely",
+    "...backward/forward#if periodic, cycles through states alternately in forward and reverse order instead of always in forward order"
+   ]
+  },
+  "flags_2": {
+   "options": [
+    "don't draw backface#the back face of the shell shouldn't be drawn (should only be used in combination with fade out at edges)",
+    "fade out at edges#the intensity should fade at the edges of the shell",
+    "fade out in center#the intensity should fade at the center of the shell (not valid with fade out at edges)",
+    "fade out at ground#the intensity should fade as the shell intersects the ground"
+   ]
+  },
+  "render flags": {
+   "options": [
+    "unfogged",
+    "unfiltered",
+    "undithered",
+    "vertex color",
+    "vertex color add",
+    "vertex alpha",
+    "clamped",
+    "multitexture",
+    "alpha test",
+    "use render target"
+   ]
+  },
+  "render mode": {
+   "options": [
+    "opaque",
+    "opaque (scaled by fog)",
+    "multiply",
+    "invert*",
+    "  (unknown_alpha04)*",
+    "  (unknown_alpha05)*",
+    "  (transparent)",
+    "add",
+    "  (unknown12)",
+    "  (unknown13)",
+    "  (unknown_alpha14)",
+    "  (unknown_alpha15)",
+    "  (multiply)",
+    "  (unknown21)*",
+    "double multiply",
+    "  (unknown23)*",
+    "  (unknown_alpha24)*",
+    "  (unknown_alpha25)*",
+    "  (unknown30)",
+    "  (unknown31)",
+    "crystal",
+    "  (unknown33)",
+    "  (unknown_alpha34)",
+    "  (unknown_alpha35)",
+    "  (darken by alpha)*",
+    "  (unknown_alpha41)~",
+    "  (unknown_alpha42)*",
+    "  (unknown_alpha43)~",
+    "  (unknown_alpha44)*",
+    "  (reverse alpha blend)",
+    "  (darken by alpha)*",
+    "additive alpha blend~",
+    "  (unknown_alpha52)*",
+    "  (unknown_alpha53)~",
+    "alpha blend",
+    "  (unknown_alpha55)*"
+   ]
+  }
+ },
+ "datas": {}
+}

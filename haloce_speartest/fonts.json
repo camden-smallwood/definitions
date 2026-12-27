@@ -1,0 +1,173 @@
+{
+ "name": "fonts",
+ "tag": "font",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "font_header_block",
+ "blocks": {
+  "font_header_block": {
+   "max_count": 1,
+   "struct": "font_header_block_struct",
+   "max_count_string": "1"
+  },
+  "character": {
+   "max_count": 20000,
+   "struct": "character_struct",
+   "max_count_string": "20000"
+  }
+ },
+ "structs": {
+  "font_header_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 252,
+   "fields": [
+    {
+     "type": "long_integer",
+     "name": "flags"
+    },
+    {
+     "type": "short_integer",
+     "name": "ascending height"
+    },
+    {
+     "type": "short_integer",
+     "name": "decending height"
+    },
+    {
+     "type": "short_integer",
+     "name": "leading height"
+    },
+    {
+     "type": "short_integer",
+     "name": "leadin width"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 40
+    },
+    {
+     "type": "tag_reference",
+     "name": "bold",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "font"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "italic",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "font"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "condense",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "font"
+      ]
+     }
+    },
+    {
+     "type": "tag_reference",
+     "name": "underline",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "font"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "characters",
+     "definition": "character"
+    },
+    {
+     "type": "data",
+     "name": "pixels",
+     "definition": "pixels"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "character_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 20,
+   "fields": [
+    {
+     "type": "short_integer",
+     "name": "character*"
+    },
+    {
+     "type": "short_integer",
+     "name": "character width"
+    },
+    {
+     "type": "short_integer",
+     "name": "bitmap width*"
+    },
+    {
+     "type": "short_integer",
+     "name": "bitmap height*"
+    },
+    {
+     "type": "short_integer",
+     "name": "bitmap origin x"
+    },
+    {
+     "type": "short_integer",
+     "name": "bitmap origin y"
+    },
+    {
+     "type": "short_integer",
+     "name": "hardware character index*"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "long_integer",
+     "name": "pixels offset*"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {},
+ "datas": {
+  "pixels": {
+   "max_size": 8388608
+  }
+ }
+}

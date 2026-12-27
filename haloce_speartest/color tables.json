@@ -1,0 +1,60 @@
+{
+ "name": "color tables",
+ "tag": "colo",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "color table group",
+ "blocks": {
+  "color table group": {
+   "max_count": 1,
+   "struct": "color table group_struct",
+   "max_count_string": "1"
+  },
+  "color": {
+   "max_count": 512,
+   "struct": "color_struct",
+   "max_count_string": "512"
+  }
+ },
+ "structs": {
+  "color table group_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 12,
+   "fields": [
+    {
+     "type": "block",
+     "name": "colors",
+     "definition": "color"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "color_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 48,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name^"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {},
+ "datas": {}
+}

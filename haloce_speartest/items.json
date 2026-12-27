@@ -1,0 +1,351 @@
+{
+ "name": "items",
+ "tag": "item",
+ "version": 2,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "item_definition_block",
+ "blocks": {
+  "item_definition_block": {
+   "max_count": 1,
+   "struct": "item_definition_block_struct",
+   "max_count_string": "1"
+  },
+  "item_effects_block": {
+   "max_count": 3,
+   "struct": "item_effects_block_struct",
+   "max_count_string": "3"
+  }
+ },
+ "structs": {
+  "item_definition_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 212,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "reference",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "proj",
+       "weap",
+       "eqip"
+      ]
+     }
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "explanation",
+     "name": "timing",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "timer duration lower bound:seconds#the smallest timer value which will be randomly chosen for this item"
+    },
+    {
+     "type": "real",
+     "name": "timer duration upper bound:seconds#the largest timer value which will be randomly chosen for this item"
+    },
+    {
+     "type": "short_enum",
+     "name": "timer expired action#what happens to the item when the timer expires",
+     "definition": "timer expired action"
+    },
+    {
+     "type": "short_enum",
+     "name": "export timer to attachment#the object attachment (alpha, beta, gamma, delta) to export the elapsed timer to",
+     "definition": "export timer to attachment"
+    },
+    {
+     "type": "real",
+     "name": "arming time:seconds#before the arming time expires, no collision or external force can detonate this projectile."
+    },
+    {
+     "type": "real",
+     "name": "fueled time:seconds#the amount of time this item is considered to be fueled"
+    },
+    {
+     "type": "short_enum",
+     "name": "export fuel to attachment#the object attachment (alpha, beta, gamma, delta) to export the fuel state to",
+     "definition": "export timer to attachment"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "explanation",
+     "name": "velocity",
+     "definition": ""
+    },
+    {
+     "type": "real",
+     "name": "minimum oriented velocity#above this speed the item will always face along its velocity vector"
+    },
+    {
+     "type": "short_enum",
+     "name": "velocity nonoriented action #what happens to the projectile when its velocity falls below the minimum oriented threshold, above",
+     "definition": "timer expired action"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "explanation",
+     "name": "inventory",
+     "definition": ""
+    },
+    {
+     "type": "short_enum",
+     "name": "inventory class",
+     "definition": "inventory class"
+    },
+    {
+     "type": "short_integer",
+     "name": "sort order"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 32
+    },
+    {
+     "type": "explanation",
+     "name": "physics modifiers",
+     "definition": ""
+    },
+    {
+     "type": "short_enum",
+     "name": "impact type",
+     "definition": "impact type"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "mass modifier#1.0 is normal, higher numbers make the item heavier"
+    },
+    {
+     "type": "real",
+     "name": "density modifier#1.0 is normal, higher numbers make the item more dense"
+    },
+    {
+     "type": "real",
+     "name": "minimum penetration velocity modifier"
+    },
+    {
+     "type": "real",
+     "name": "minimum reflection velocity modifier"
+    },
+    {
+     "type": "real",
+     "name": "minimum penetration angle modifier#1.0 is normal, higher numbers make it more difficult for the item to penetrate materials"
+    },
+    {
+     "type": "real",
+     "name": "reflection velocity scale modifier#the amount velocity changes after reflection (should be between 0.0 and 1.0)"
+    },
+    {
+     "type": "real",
+     "name": "penetration velocity scale modifier#the amount velocity changes after penetration (should be between 0.0 and 1.0)"
+    },
+    {
+     "type": "real",
+     "name": "reflection error cone modifier#modifies the amount of error given to a projectile after reflection (1.0 is normal, higher numbers create more error)"
+    },
+    {
+     "type": "real",
+     "name": "penetration error cone modifier#modifies the amount of error given to a projectile after penetration (1.0 is normal, higher numbers create more error)"
+    },
+    {
+     "type": "real",
+     "name": "adhere after reflection fraction#the chance that the projectile will adhere to something it collides with, instead of bouncing off"
+    },
+    {
+     "type": "real",
+     "name": "stick after penetration fraction#the chance that the projectile will stick in something it collides with, instead of penetrating it"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "explanation",
+     "name": "damage",
+     "definition": ""
+    },
+    {
+     "type": "long_flags",
+     "name": "damage flags",
+     "definition": "damage flags"
+    },
+    {
+     "type": "long_flags",
+     "name": "damage effect flags",
+     "definition": "damage effect flags"
+    },
+    {
+     "type": "real",
+     "name": "minimum damage#the damage inflicted on a target when the projectile is travelling just above the 'zero damage velocity' below"
+    },
+    {
+     "type": "real",
+     "name": "maximum damage#the damage inflicted on a target when the projectile is travelling at the 'maximum damage velocity' below"
+    },
+    {
+     "type": "real",
+     "name": "zero damage velocity:world units per second#the velocity under which this projectile causes no damage"
+    },
+    {
+     "type": "real",
+     "name": "maximum damage velocity:world units per second#the velocity over which this projectile causes maximum damage"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 4
+    },
+    {
+     "type": "block",
+     "name": "effects",
+     "definition": "item_effects_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "item_effects_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "real",
+     "name": "minimum acceleration#the smallest change in velocity which can still cause this effect to happen"
+    },
+    {
+     "type": "real_fraction",
+     "name": "frequency#0.0 prevents this effect from ever happening, 1.0 makes this effect always happen if enough force is applied to the item"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "tag_reference",
+     "name": "effect",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "effe"
+      ]
+     }
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "detonates at rest"
+   ]
+  },
+  "timer expired action": {
+   "options": [
+    "none",
+    "breaks",
+    "detonates",
+    "sparks"
+   ]
+  },
+  "export timer to attachment": {
+   "options": [
+    "none",
+    "alpha",
+    "beta",
+    "gamma",
+    "delta"
+   ]
+  },
+  "inventory class": {
+   "options": [
+    "equipment",
+    "ammunition",
+    "backpack",
+    "one handed weapon",
+    "two handed weapon",
+    "secondary weapon"
+   ]
+  },
+  "impact type": {
+   "options": [
+    "kinetic metal",
+    "kinetic energy (high)",
+    "kinetic energy (low)",
+    "shell casings",
+    "debris small non-metallic",
+    "debris small metallic",
+    "debris large non-metallic",
+    "debris large metallic",
+    "liquid",
+    "unknown1",
+    "unknown2",
+    "unknown3",
+    "unknown4",
+    "unknown5",
+    "unknown6",
+    "unknown7",
+    "unknown8",
+    "unknown9",
+    "unknown10"
+   ]
+  },
+  "damage flags": {
+   "options": [
+    "detonates explosives",
+    "harmless",
+    "fatal",
+    "scaled"
+   ]
+  },
+  "damage effect flags": {
+   "options": [
+    "poison",
+    "paralysis",
+    "berserk",
+    "stun",
+    "blind",
+    "subdue",
+    "disarm"
+   ]
+  }
+ },
+ "datas": {}
+}

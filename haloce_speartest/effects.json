@@ -1,0 +1,329 @@
+{
+ "name": "effects",
+ "tag": "effe",
+ "version": 3,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "effect",
+ "blocks": {
+  "effect": {
+   "max_count": 1,
+   "struct": "effect_struct",
+   "max_count_string": "1"
+  },
+  "effect event": {
+   "max_count": 32,
+   "struct": "effect event_struct",
+   "max_count_string": "32"
+  },
+  "effect location": {
+   "max_count": 32,
+   "struct": "effect location_struct",
+   "max_count_string": "32"
+  },
+  "effect part": {
+   "max_count": 32,
+   "struct": "effect part_struct",
+   "max_count_string": "32"
+  }
+ },
+ "structs": {
+  "effect_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 48
+    },
+    {
+     "type": "block",
+     "name": "events",
+     "definition": "effect event"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "effect event_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_2"
+    },
+    {
+     "type": "real_fraction",
+     "name": "skip fraction#chance that this event will be skipped entirely"
+    },
+    {
+     "type": "real",
+     "name": "delay lower bound:seconds#delay before this event takes place lower bound"
+    },
+    {
+     "type": "real",
+     "name": "delay upper bound:seconds#delay before this event takes place upper bound"
+    },
+    {
+     "type": "real",
+     "name": "duration lower bound:seconds#duration of this event lower bound"
+    },
+    {
+     "type": "real",
+     "name": "duration upper bound:seconds#duration of this event upper bound"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 28
+    },
+    {
+     "type": "block",
+     "name": "locations",
+     "definition": "effect location"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "effect location_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 160,
+   "fields": [
+    {
+     "type": "string",
+     "name": "marker name^"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_3"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 40
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 16
+    },
+    {
+     "type": "tag_reference",
+     "name": "sound",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "snd!"
+      ]
+     }
+    },
+    {
+     "type": "real",
+     "name": "volume scale lower bound"
+    },
+    {
+     "type": "real",
+     "name": "volume scale upper bound"
+    },
+    {
+     "type": "real",
+     "name": "pitch scale lower bound"
+    },
+    {
+     "type": "real",
+     "name": "pitch scale upper bound"
+    },
+    {
+     "type": "block",
+     "name": "parts",
+     "definition": "effect part"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "effect part_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "reference^",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "obje",
+       "part",
+       "boom",
+       "pctl",
+       "damg"
+      ]
+     }
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags_4"
+    },
+    {
+     "type": "short_integer",
+     "name": "count lower bound#number of parts created lower bound"
+    },
+    {
+     "type": "short_integer",
+     "name": "count upper bound#number of parts created upper bound"
+    },
+    {
+     "type": "short_enum",
+     "name": "distribution function#describes how the part creations are distributed over the event duration",
+     "definition": "distribution function"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "radius lower bound:world units#initial distance from the location's origin lower bound"
+    },
+    {
+     "type": "real",
+     "name": "radius upper bound:world units#initial distance form the location's origin upper bound"
+    },
+    {
+     "type": "real_fraction",
+     "name": "inherited velocity fraction#fraction of the location's velocity given to this part"
+    },
+    {
+     "type": "real",
+     "name": "velocity lower bound:world units per second#initial velocity along the location's x-axis lower bound"
+    },
+    {
+     "type": "real",
+     "name": "velocity upper bound:world units per second#initial velocity along the location's x-axis upper bound"
+    },
+    {
+     "type": "real",
+     "name": "velocity error lower bound:world units per second#initial velocity in a random direction lower bound"
+    },
+    {
+     "type": "real",
+     "name": "velocity error upper bound:world units per second#initial velocity in a random direction upper bound"
+    },
+    {
+     "type": "real",
+     "name": "rotational velocity lower bound:degrees per second"
+    },
+    {
+     "type": "real",
+     "name": "rotational velocity upper bound:degrees per second"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 8
+    },
+    {
+     "type": "real_argb_color",
+     "name": "tint lower bound:(applies only to particles)"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "tint upper bound:(applies only to particles)"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": []
+  },
+  "flags_2": {
+   "options": [
+    "start loop",
+    "stop loop",
+    "delay scales",
+    "...by error",
+    "duration scales",
+    "...by error"
+   ]
+  },
+  "flags_3": {
+   "options": [
+    "light fixed to location",
+    "sound fixed to location",
+    "sound volume scales",
+    "...by error",
+    "sound pitch scales",
+    "...by error"
+   ]
+  },
+  "flags_4": {
+   "options": [
+    "random orientation",
+    "random rotational velocity direction",
+    "scale from duration",
+    "error from duration",
+    "count scales",
+    "...by error",
+    "count delta scales",
+    "...by error",
+    "radius scales",
+    "...by error",
+    "radius delta scales",
+    "...by error",
+    "velocity scales",
+    "...by error",
+    "velocity delta scales",
+    "...by error",
+    "velocity error scales",
+    "...by error",
+    "velocity error delta scales",
+    "...by error",
+    "rotational velocity scales",
+    "...by error",
+    "rotational velocity delta scales",
+    "...by error",
+    "tint scales",
+    "...by error",
+    "weapon projectile",
+    "tint from ground color"
+   ]
+  },
+  "distribution function": {
+   "options": [
+    "start",
+    "end",
+    "constant",
+    "buildup",
+    "falloff",
+    "buildup and falloff"
+   ]
+  }
+ },
+ "datas": {}
+}

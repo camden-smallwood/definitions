@@ -1,0 +1,129 @@
+{
+ "name": "units.bipeds",
+ "tag": "bipd",
+ "version": 1,
+ "flags": 1,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "biped_block",
+ "blocks": {
+  "biped_block": {
+   "max_count": 1,
+   "struct": "biped_block_struct",
+   "max_count_string": "1"
+  },
+  "contact_point_block": {
+   "max_count": 4,
+   "struct": "contact_point_block_struct",
+   "max_count_string": "4"
+  }
+ },
+ "structs": {
+  "biped_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 256,
+   "fields": [
+    {
+     "type": "angle",
+     "name": "turning speed:degrees per second"
+    },
+    {
+     "type": "angle",
+     "name": "sidestepping torso angle"
+    },
+    {
+     "type": "angle",
+     "name": "stationary turning threshold"
+    },
+    {
+     "type": "real",
+     "name": "forward velocity:world units per second"
+    },
+    {
+     "type": "real",
+     "name": "backward velocity:world units per second"
+    },
+    {
+     "type": "real",
+     "name": "left velocity:world units per second"
+    },
+    {
+     "type": "real",
+     "name": "right velocity:world units per second"
+    },
+    {
+     "type": "real",
+     "name": "maximum jump charging time:seconds#the length of time a jump must be charged to achieve maximum initial velocity"
+    },
+    {
+     "type": "real",
+     "name": "maximum soft landing time:seconds#the longest amount of time the biped can take to recover from a soft landing"
+    },
+    {
+     "type": "real",
+     "name": "maximum hard landing time:seconds#the longest amount of time the biped can take to recover from a hard landing"
+    },
+    {
+     "type": "real",
+     "name": "minimum soft landing velocity:world units per second#below this velocity the biped does not react when landing"
+    },
+    {
+     "type": "real",
+     "name": "minimum hard landing velocity:world units per second#below this velocity the biped will not do a soft landing when returning to the ground"
+    },
+    {
+     "type": "real",
+     "name": "maximum hard landing velocity:world units per second#the velocity corresponding to the maximum landing time"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 192
+    },
+    {
+     "type": "block",
+     "name": "contact points#these are the points where the biped touches the ground",
+     "definition": "contact_point_block"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "contact_point_block_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 64,
+   "fields": [
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 28
+    },
+    {
+     "type": "string",
+     "name": "marker name^"
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "metallic"
+   ]
+  }
+ },
+ "datas": {}
+}

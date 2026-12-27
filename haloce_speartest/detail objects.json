@@ -1,0 +1,137 @@
+{
+ "name": "detail objects",
+ "tag": "deta",
+ "version": 1,
+ "flags": 0,
+ "field_type_sizes": {
+  "tag reference": 40
+ },
+ "block": "detail objects",
+ "blocks": {
+  "detail objects": {
+   "max_count": 1,
+   "struct": "detail objects_struct",
+   "max_count_string": "1"
+  },
+  "detail object": {
+   "max_count": 16,
+   "struct": "detail object_struct",
+   "max_count_string": "16"
+  }
+ },
+ "structs": {
+  "detail objects_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 116,
+   "fields": [
+    {
+     "type": "tag_reference",
+     "name": "detail maps",
+     "definition": {
+      "flags": 0,
+      "allowed": [
+       "bitm"
+      ]
+     }
+    },
+    {
+     "type": "block",
+     "name": "objects",
+     "definition": "detail object"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 64
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  },
+  "detail object_struct": {
+   "guid": "00000000000000000000000000000000",
+   "size": 128,
+   "fields": [
+    {
+     "type": "string",
+     "name": "name"
+    },
+    {
+     "type": "long_flags",
+     "name": "flags",
+     "definition": "flags"
+    },
+    {
+     "type": "short_integer",
+     "name": "sequence index"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 2
+    },
+    {
+     "type": "real",
+     "name": "radius"
+    },
+    {
+     "type": "short_integer",
+     "name": "falloff:pixels#the detail object will begin to fade when it is smaller than this number of pixels on the screen"
+    },
+    {
+     "type": "short_integer",
+     "name": "cutoff:pixels#the detail object will vanish when it is smaller than this number of pixels on the screen"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color0"
+    },
+    {
+     "type": "real_argb_color",
+     "name": "color1"
+    },
+    {
+     "type": "real",
+     "name": "scale minimum"
+    },
+    {
+     "type": "real",
+     "name": "scale maximum"
+    },
+    {
+     "type": "angle",
+     "name": "rotation minimum"
+    },
+    {
+     "type": "angle",
+     "name": "rotation maximum"
+    },
+    {
+     "type": "real_fraction",
+     "name": "landscape color contribution"
+    },
+    {
+     "type": "pad",
+     "name": null,
+     "definition": 28
+    },
+    {
+     "type": "terminator",
+     "name": null
+    }
+   ]
+  }
+ },
+ "arrays": {},
+ "enums_flags": {
+  "flags": {
+   "options": [
+    "allow horizontal mirroring",
+    "allow vertical mirroring"
+   ]
+  }
+ },
+ "datas": {}
+}
